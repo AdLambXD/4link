@@ -82,9 +82,7 @@ describe('棋子自定义', () => {
 
   it('能判断是否做过任意自定义', () => {
     expect(hasPieceCustomization(EMPTY_PIECES)).toBe(false);
-    expect(hasPieceCustomization({ colors: { 1: '#000000' }, images: {} })).toBe(
-      true,
-    );
+    expect(hasPieceCustomization({ colors: { 1: '#000000' }, images: {} })).toBe(true);
     expect(hasPieceCustomization({ colors: {}, images: { 2: PNG } })).toBe(true);
   });
 });

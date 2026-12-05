@@ -45,9 +45,7 @@ export function ResultPanel({
     tone = 'draw';
   } else if (mode === 'online') {
     title =
-      seat !== null && winner === seat
-        ? t('result.youWin')
-        : t('result.opponentWins');
+      seat !== null && winner === seat ? t('result.youWin') : t('result.opponentWins');
     tone = `p${winner}`;
   } else if (mode === 'pve') {
     title = winner === human ? t('result.youWin') : t('result.aiWins');
@@ -71,11 +69,7 @@ export function ResultPanel({
         <div className="slip-body">
           <span className={`slip-disc ${tone}`} />
           <h2>{title}</h2>
-          <p>
-            {draw
-              ? t('result.boardFull', { win })
-              : t('result.line', { win })}
-          </p>
+          <p>{draw ? t('result.boardFull', { win }) : t('result.line', { win })}</p>
           {mode === 'online' && rematchPending && (
             <p className="slip-note">{t('result.rematchPending')}</p>
           )}

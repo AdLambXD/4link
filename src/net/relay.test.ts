@@ -1,11 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createGame, drop, makeConfig } from '../game/rules';
 import { decodeMessage, relayFromUrl, roomLink } from './protocol';
-import {
-  decodeRelayEvent,
-  normalizeRelayUrl,
-  relaySocketUrl,
-} from './relay';
+import { decodeRelayEvent, normalizeRelayUrl, relaySocketUrl } from './relay';
 
 describe('中继地址', () => {
   it('只接受 ws:// 与 wss://，并去掉首尾空白与 hash', () => {
@@ -81,9 +77,7 @@ describe('中继事件', () => {
     const board = [...state.board];
     board[state.config.cols + 0] = 1;
     const broken = { ...message, state: { ...state, board } };
-    expect(
-      decodeRelayEvent({ t: 'msg', from: 'bbbbbbbb', payload: broken }),
-    ).toBeNull();
+    expect(decodeRelayEvent({ t: 'msg', from: 'bbbbbbbb', payload: broken })).toBeNull();
   });
 
   it('房间满与错误事件', () => {

@@ -8,13 +8,7 @@
  * 棋盘只有 6×6 / 8×8，浅层搜索已经够用，也不需要 Zobrist 表。
  */
 
-import {
-  lineAt,
-  other,
-  type Cell,
-  type DuoPlayer,
-  type GameConfig,
-} from '../game/rules';
+import { lineAt, other, type Cell, type DuoPlayer, type GameConfig } from '../game/rules';
 import { rotateClockwise, settle } from '../game/rotation';
 import { staticScore, type Difficulty, type MoveResult } from './engine';
 
@@ -47,9 +41,7 @@ function legalMoves(pos: Position, config: GameConfig): number[] {
 /** 中心优先，和普通引擎的直觉一致。 */
 function orderMoves(moves: readonly number[], cols: number): number[] {
   const mid = (cols - 1) / 2;
-  return [...moves].sort(
-    (a, b) => Math.abs(a - mid) - Math.abs(b - mid) || a - b,
-  );
+  return [...moves].sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid) || a - b);
 }
 
 function findWinner(
@@ -163,12 +155,7 @@ function budgetFor(difficulty: Difficulty, size: number): number {
   return size <= 6 ? 800 : 700;
 }
 
-function result(
-  col: number,
-  score: number,
-  depth: number,
-  started: number,
-): MoveResult {
+function result(col: number, score: number, depth: number, started: number): MoveResult {
   return {
     col,
     score,

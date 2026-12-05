@@ -8,13 +8,7 @@
  * 这两条都只作用于无尽模式，`rules.ts` 本身仍保持通用。
  */
 
-import {
-  drop,
-  other,
-  nextPlayer,
-  type DuoPlayer,
-  type GameState,
-} from './rules';
+import { drop, other, nextPlayer, type DuoPlayer, type GameState } from './rules';
 
 export interface EndlessMove {
   readonly state: GameState;

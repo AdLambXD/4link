@@ -21,19 +21,23 @@ export function useAiEngine() {
   const nextIdRef = useRef(1);
 
   useEffect(() => {
-    const worker = new Worker(new URL('../ai/worker.ts', import.meta.url), { type: 'module' });
+    const worker = new Worker(new URL('../ai/worker.ts', import.meta.url), {
+      type: 'module',
+    });
+    // pendingRef.current 从不重新赋值，先取出 Map，cleanup 里不再读 ref.current
+    const pending = pendingRef.current;
 
     worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
-      const item = pendingRef.current.get(event.data.id);
+      const item = pending.get(event.data.id);
       if (!item) return;
-      pendingRef.current.delete(event.data.id);
+      pending.delete(event.data.id);
       item.resolve(event.data.result);
     };
 
     worker.onerror = (event) => {
       const error = new Error(event.message || 'AI worker error');
-      for (const item of pendingRef.current.values()) item.reject(error);
-      pendingRef.current.clear();
+      for (const item of pending.values()) item.reject(error);
+      pending.clear();
     };
 
     workerRef.current = worker;
@@ -41,8 +45,8 @@ export function useAiEngine() {
     return () => {
       worker.terminate();
       workerRef.current = null;
-      for (const item of pendingRef.current.values()) item.reject(new Error('AI worker terminated'));
-      pendingRef.current.clear();
+      for (const item of pending.values()) item.reject(new Error('AI worker terminated'));
+      pending.clear();
     };
   }, []);
 

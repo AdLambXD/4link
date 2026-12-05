@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "react", "import", "unicorn", "oxc"],
+  "env": {
+    "browser": true,
+    "es2022": true
+  },
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "eslint/no-shadow": "error"
+  },
+  "ignorePatterns": [
+    "android/**",
+    "build/**",
+    "electron/**",
+    "server/**",
+    "scripts/**",
+    "public/**",
+    "docs/**",
+    ".github/**",
+    ".ecmwf-multi-agents/**",
+    "dist/**",
+    "node_modules/**",
+    "*.md",
+    "package-lock.json",
+    "start-*.sh",
+    "start-*.bat",
+    ".gitattributes",
+    ".gitignore"
+  ],
+  "overrides": [
+    {
+      "files": ["src/**/*.tsx"],
+      "rules": {
+        "react/react-in-jsx-scope": "off"
+      }
+    },
+    {
+      "files": ["src/**/*.{ts,tsx}"],
+      "rules": {
+        "react/refs": "off",
+        "react/set-state-in-effect": "off",
+        "unicorn/no-new-array": "off"
+      }
+    }
+  ]
+}

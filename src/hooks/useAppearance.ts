@@ -17,12 +17,7 @@ import {
   type PieceCustomization,
   type PlayerNumber,
 } from '../pieces';
-import {
-  DEFAULT_SKIN_ID,
-  getSkin,
-  isSkinId,
-  type SkinId,
-} from '../skins';
+import { DEFAULT_SKIN_ID, getSkin, isSkinId, type SkinId } from '../skins';
 
 const SKIN_STORAGE_KEY = '4link.skin.v1';
 const PIECES_STORAGE_KEY = '4link.pieces.v1';
@@ -87,10 +82,7 @@ export function useAppearance() {
     for (const player of [1, 2, 3, 4, 5, 6] as const) {
       root.style.setProperty(`--p${player}`, pieceColor(skin, pieces, player));
       const image = pieces.images[player];
-      root.style.setProperty(
-        `--p${player}-image`,
-        image ? `url("${image}")` : 'none',
-      );
+      root.style.setProperty(`--p${player}-image`, image ? `url("${image}")` : 'none');
     }
 
     // 棋盘覆盖写在主题变量之后，才能盖住 --board-face。
@@ -100,10 +92,7 @@ export function useAppearance() {
       '--board-bg-image',
       board.image ? `url("${board.image}")` : 'none',
     );
-    root.style.setProperty(
-      '--board-bg-veil',
-      String(board.image ? board.veil : 0),
-    );
+    root.style.setProperty('--board-bg-veil', String(board.image ? board.veil : 0));
 
     try {
       localStorage.setItem(SKIN_STORAGE_KEY, skin.id);
@@ -116,35 +105,29 @@ export function useAppearance() {
 
   const chooseSkin = useCallback((id: SkinId) => setSkinId(id), []);
 
-  const setPieceColor = useCallback(
-    (player: PlayerNumber, color: string | null) => {
-      setPieces((prev) => {
-        if (color === null) {
-          const colors = { ...prev.colors };
-          delete colors[player];
-          return { ...prev, colors };
-        }
-        if (!isHexColor(color)) return prev;
-        return { ...prev, colors: { ...prev.colors, [player]: color } };
-      });
-    },
-    [],
-  );
+  const setPieceColor = useCallback((player: PlayerNumber, color: string | null) => {
+    setPieces((prev) => {
+      if (color === null) {
+        const colors = { ...prev.colors };
+        delete colors[player];
+        return { ...prev, colors };
+      }
+      if (!isHexColor(color)) return prev;
+      return { ...prev, colors: { ...prev.colors, [player]: color } };
+    });
+  }, []);
 
-  const setPieceImage = useCallback(
-    (player: PlayerNumber, image: string | null) => {
-      setPieces((prev) => {
-        if (image === null) {
-          const images = { ...prev.images };
-          delete images[player];
-          return { ...prev, images };
-        }
-        if (!isPieceImageDataUrl(image)) return prev;
-        return { ...prev, images: { ...prev.images, [player]: image } };
-      });
-    },
-    [],
-  );
+  const setPieceImage = useCallback((player: PlayerNumber, image: string | null) => {
+    setPieces((prev) => {
+      if (image === null) {
+        const images = { ...prev.images };
+        delete images[player];
+        return { ...prev, images };
+      }
+      if (!isPieceImageDataUrl(image)) return prev;
+      return { ...prev, images: { ...prev.images, [player]: image } };
+    });
+  }, []);
 
   const resetPieces = useCallback(() => {
     setPieces({ colors: {}, images: {} });

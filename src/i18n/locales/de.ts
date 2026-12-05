@@ -85,8 +85,7 @@ export const de = {
     'Auf einem quadratischen Brett wählt ihr abwechselnd eine Spalte. Der Stein fällt bis zum tiefsten freien Punkt.',
   'menu.notes.play2':
     '2–6 Spieler teilen sich ein Gerät. Bei 3 oder mehr Spielern gibt es keine KI und keine Hinweise.',
-  'menu.notes.play3':
-    'Verbinde 4 auf 6×6 und 8×8; verbinde 5 auf 12×12 und 16×16.',
+  'menu.notes.play3': 'Verbinde 4 auf 6×6 und 8×8; verbinde 5 auf 12×12 und 16×16.',
   'menu.notes.play4':
     'Nimm zuerst die mittleren Spalten. Diagonalen und doppelte Drohungen werden am leichtesten übersehen.',
   'menu.notes.appearance':
@@ -94,8 +93,7 @@ export const de = {
   'menu.colophon': 'Tasten 1–0 setzen · ESC zurück · R neu starten',
 
   'settings.title': 'Einstellungen',
-  'settings.subtitle':
-    'Design, Brett und Steinaussehen. Änderungen gelten sofort.',
+  'settings.subtitle': 'Design, Brett und Steinaussehen. Änderungen gelten sofort.',
   'settings.languageHeading': 'Sprache',
   'settings.languageNote': 'OBERFLÄCHE / SPRACHE',
   'settings.languageHint':
@@ -178,8 +176,7 @@ export const de = {
   'game.usedMoves': 'Verbraucht {used} / {limit}',
   'game.draws': 'Unentschieden {count}',
   'game.tutorialWrongColumn': 'Versuche diesmal Spalte {col}.',
-  'game.puzzleNoWin':
-    'Kein erzwungener Sieg im Zuglimit. Starte neu oder drücke R.',
+  'game.puzzleNoWin': 'Kein erzwungener Sieg im Zuglimit. Starte neu oder drücke R.',
 
   'board.defaultTitle': 'Vier gewinnt',
   'board.defaultMeta': '{cols} × {rows} · {win} verbinden',
@@ -267,8 +264,7 @@ export const de = {
   'errors.image.unreadable': 'Dieses Bild konnte nicht gelesen werden',
   'errors.image.invalidSize': 'Die Bildgröße ist ungültig',
   'errors.image.unsupported': 'Dieser Browser kann keine Bilder verarbeiten',
-  'errors.image.tooComplex':
-    'Das Bild ist zu komplex. Versuche ein einfacheres.',
+  'errors.image.tooComplex': 'Das Bild ist zu komplex. Versuche ein einfacheres.',
   'errors.image.failed':
     'Das Bild konnte nicht verarbeitet werden. Bitte versuche es erneut.',
 
@@ -356,8 +352,7 @@ export const de = {
     'Der Raum bleibt offen – dein Gegner kann mit demselben Code wieder beitreten.',
   'online.playing': 'Partie läuft',
   'online.back': 'Zurück',
-  'online.errorFallback':
-    'Etwas ist schiefgelaufen. Bitte versuche es erneut.',
+  'online.errorFallback': 'Etwas ist schiefgelaufen. Bitte versuche es erneut.',
 
   'online.methodHeading': 'Verbindung',
   'online.method.direct': 'Direkt',
@@ -376,8 +371,7 @@ export const de = {
   'online.usingRelay': 'Verbindung: Relay {host}',
 
   'online.notice.syncing': 'Verbunden, Brett wird synchronisiert…',
-  'online.notice.peerLeft':
-    'Dein Gegner hat den Raum verlassen. Warte auf die Rückkehr…',
+  'online.notice.peerLeft': 'Dein Gegner hat den Raum verlassen. Warte auf die Rückkehr…',
   'online.notice.peerLeftWaiting':
     'Dein Gegner ist gegangen, aber der Raum bleibt offen: mit demselben Code wieder beitreten, um fortzusetzen.',
   'online.notice.probe':
@@ -387,20 +381,17 @@ export const de = {
   'online.notice.syncTimeout':
     'Noch kein Brett vom Gastgeber. Versuche Neu synchronisieren oder verlasse den Raum und tritt mit demselben Code wieder bei.',
   'online.notice.resyncing': 'Brett wird neu synchronisiert…',
-  'online.notice.reconnecting':
-    'Verbindung verloren – verbinde erneut mit dem Relay…',
+  'online.notice.reconnecting': 'Verbindung verloren – verbinde erneut mit dem Relay…',
 
   'online.error.roomFull': 'Raum voll: Diese 1v1-Partie hat bereits begonnen.',
-  'online.error.invalidCode':
-    'Raumcodes haben 5 Buchstaben oder Ziffern, z. B. 4K7QP.',
+  'online.error.invalidCode': 'Raumcodes haben 5 Buchstaben oder Ziffern, z. B. 4K7QP.',
   'online.error.connect':
     'Raum konnte nicht betreten werden. Prüfe dein Netz und versuche es erneut.',
   'online.error.signal':
     'Signalisierung fehlgeschlagen ({detail}). Prüfe dein Netz und versuche es erneut.',
   'online.error.relay':
     'Relay nicht erreichbar ({detail}). Prüfe die Adresse oder wechsle zu Direkt.',
-  'online.error.relayUrl':
-    'Die Relay-Adresse muss mit ws:// oder wss:// beginnen.',
+  'online.error.relayUrl': 'Die Relay-Adresse muss mit ws:// oder wss:// beginnen.',
 
   'game.mode.online': 'Online · {code} · {cols}×{rows}',
   'game.turn.opponentTurn': 'Gegner ist dran',
@@ -416,10 +407,8 @@ export const de = {
   'board.onlineMeta': '{cols} × {rows} · Raum {code}',
   'board.onlineFooterHost': 'ONLINE · Gastgeber beginnt · P2P',
   'board.onlineFooterGuest': 'ONLINE · du ziehst als Zweiter · P2P',
-  'board.onlineFooterHostRelay':
-    'ONLINE · Gastgeber beginnt · WebSocket-Relay',
-  'board.onlineFooterGuestRelay':
-    'ONLINE · du ziehst als Zweiter · WebSocket-Relay',
+  'board.onlineFooterHostRelay': 'ONLINE · Gastgeber beginnt · WebSocket-Relay',
+  'board.onlineFooterGuestRelay': 'ONLINE · du ziehst als Zweiter · WebSocket-Relay',
 
   'result.opponentWins': 'Gegner gewinnt',
   'result.rematchPending': 'Revanche angefragt – warte auf den Gegner.',
@@ -446,10 +435,8 @@ export const de = {
     'Wenn das Brett voll ist, scrollt es eine Reihe nach oben und die oberste Reihe verschwindet; das Spiel geht weiter.',
   'menu.notes.endless3':
     'Der Lauf endet, wenn die KI vier verbindet. Deine Punktzahl sind die gemachten Züge; der Bestwert wird auf diesem Gerät gespeichert.',
-  'menu.notes.endless4':
-    'Endlos ist auf Schwer festgelegt und bietet nur 6×6 und 8×8.',
-  'menu.colophonEndless':
-    'Tasten 1–0 setzen · R neu starten · kein Zurück in Endlos',
+  'menu.notes.endless4': 'Endlos ist auf Schwer festgelegt und bietet nur 6×6 und 8×8.',
+  'menu.colophonEndless': 'Tasten 1–0 setzen · R neu starten · kein Zurück in Endlos',
 
   'game.mode.endless': 'Endlos · {cols}×{rows}',
   'game.turn.defend': 'Du bist dran · verteidige',

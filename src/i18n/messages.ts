@@ -18,8 +18,7 @@ export { ar, de, es, fr, hi, ja, ru };
 
 export const zhCN = {
   'app.title': '4Link · 四连引力',
-  'app.description':
-    '4Link 四连引力：6×6 重力棋盘上的四子连线。落子、叠高、连线。',
+  'app.description': '4Link 四连引力：6×6 重力棋盘上的四子连线。落子、叠高、连线。',
   'app.kicker': 'Four in a row · 四连引力 · 重力棋盘',
 
   'common.settings': '设置',
@@ -279,7 +278,8 @@ export const zhCN = {
   'menu.online.error': '连接失败',
   'menu.onlineRoom': '房间 {code}',
   'menu.notes.online1': '创建房间的人是房主，执先手；对手输入同一房间码后自动开局。',
-  'menu.notes.online2': '默认两台设备直连；对称 NAT 或公司网络连不上时，可在房间里改用 WebSocket 中继。',
+  'menu.notes.online2':
+    '默认两台设备直连；对称 NAT 或公司网络连不上时，可在房间里改用 WebSocket 中继。',
   'menu.notes.online3': '联机为 1v1；房主选择的棋盘尺寸决定这一局。',
   'menu.notes.online4': '断线后房间会保留，对手用同一房间码重新加入即可续局。',
 
@@ -304,7 +304,8 @@ export const zhCN = {
   'online.note.waitingGuest': '确认对手已经创建了同一房间码；连上后会直接进入对局。',
   'online.leave': '离开房间',
   'online.syncing': '已连接房主，正在同步棋局…',
-  'online.note.syncing': '连上对手后还需要拿到这一局的局面才会开局；没反应可以点「重新同步」。',
+  'online.note.syncing':
+    '连上对手后还需要拿到这一局的局面才会开局；没反应可以点「重新同步」。',
   'online.resync': '重新同步',
   'online.left': '对手已离开',
   'online.note.left': '房间仍然开着，等对手用同一房间码重新加入即可续局。',
@@ -329,7 +330,8 @@ export const zhCN = {
 
   'online.notice.syncing': '已连接房主，正在同步棋局…',
   'online.notice.peerLeft': '对手离开了房间，等待重新加入…',
-  'online.notice.peerLeftWaiting': '对手已离开，房间仍然开着：让对手用同一个房间码重新加入即可续局。',
+  'online.notice.peerLeftWaiting':
+    '对手已离开，房间仍然开着：让对手用同一个房间码重新加入即可续局。',
   'online.notice.probe': '有新的连接加入，正在确认原对手是否在线…',
   'online.notice.kickedFull': '房间已满，已请其他玩家离开。',
   'online.notice.syncTimeout':
@@ -406,8 +408,7 @@ export const zhCN = {
     other: '上移 {count} 次',
   },
   'menu.startEndless': '开始防守',
-  'menu.notes.endless1':
-    'AI 固定先手并持续进攻；你执防守方，连成四子也不算胜利。',
+  'menu.notes.endless1': 'AI 固定先手并持续进攻；你执防守方，连成四子也不算胜利。',
   'menu.notes.endless2': '棋盘填满后整体上移一行，顶行棋子被移出，对局继续。',
   'menu.notes.endless3':
     '被 AI 连成四子时本局结束；按你落下的手数计分，最佳记录保存在本机。',
@@ -477,8 +478,7 @@ export type PluralKey = Exclude<MessageKey, StringKey>;
 
 export const zhTW = {
   'app.title': '4Link · 四連引力',
-  'app.description':
-    '4Link 四連引力：6×6 重力棋盤上的四子連線。落子、疊高、連線。',
+  'app.description': '4Link 四連引力：6×6 重力棋盤上的四子連線。落子、疊高、連線。',
   'app.kicker': 'Four in a row · 四連引力 · 重力棋盤',
 
   'common.settings': '設定',
@@ -738,7 +738,8 @@ export const zhTW = {
   'menu.online.error': '連線失敗',
   'menu.onlineRoom': '房間 {code}',
   'menu.notes.online1': '建立房間的人是房主，執先手；對手輸入同一房間碼後自動開局。',
-  'menu.notes.online2': '預設兩台裝置直連；對稱 NAT 或公司網路連不上時，可在房間裡改用 WebSocket 中繼。',
+  'menu.notes.online2':
+    '預設兩台裝置直連；對稱 NAT 或公司網路連不上時，可在房間裡改用 WebSocket 中繼。',
   'menu.notes.online3': '聯機為 1v1；房主選擇的棋盤尺寸決定這一局。',
   'menu.notes.online4': '斷線後房間會保留，對手用同一房間碼重新加入即可續局。',
 
@@ -763,7 +764,8 @@ export const zhTW = {
   'online.note.waitingGuest': '確認對手已經建立了同一房間碼；連上後會直接進入對局。',
   'online.leave': '離開房間',
   'online.syncing': '已連線房主，正在同步棋局…',
-  'online.note.syncing': '連上對手後還需要拿到這一局的局面才會開局；沒反應可以點「重新同步」。',
+  'online.note.syncing':
+    '連上對手後還需要拿到這一局的局面才會開局；沒反應可以點「重新同步」。',
   'online.resync': '重新同步',
   'online.left': '對手已離開',
   'online.note.left': '房間仍然開著，等對手用同一房間碼重新加入即可續局。',
@@ -788,7 +790,8 @@ export const zhTW = {
 
   'online.notice.syncing': '已連線房主，正在同步棋局…',
   'online.notice.peerLeft': '對手離開了房間，等待重新加入…',
-  'online.notice.peerLeftWaiting': '對手已離開，房間仍然開著：讓對手用同一個房間碼重新加入即可續局。',
+  'online.notice.peerLeftWaiting':
+    '對手已離開，房間仍然開著：讓對手用同一個房間碼重新加入即可續局。',
   'online.notice.probe': '有新的連線加入，正在確認原對手是否在線…',
   'online.notice.kickedFull': '房間已滿，已請其他玩家離開。',
   'online.notice.syncTimeout':
@@ -865,8 +868,7 @@ export const zhTW = {
     other: '上移 {count} 次',
   },
   'menu.startEndless': '開始防守',
-  'menu.notes.endless1':
-    'AI 固定先手並持續進攻；你執防守方，連成四子也不算勝利。',
+  'menu.notes.endless1': 'AI 固定先手並持續進攻；你執防守方，連成四子也不算勝利。',
   'menu.notes.endless2': '棋盤填滿後整體上移一行，頂行棋子被移出，對局繼續。',
   'menu.notes.endless3':
     '被 AI 連成四子時本局結束；按你落下的手數計分，最佳記錄保存在本機。',
@@ -912,8 +914,7 @@ export const zhTW = {
 
 export const en = {
   'app.title': '4Link · Four in a Row',
-  'app.description':
-    '4Link: connect four on a 6×6 gravity board. Drop, stack, and link.',
+  'app.description': '4Link: connect four on a 6×6 gravity board. Drop, stack, and link.',
   'app.kicker': 'Four in a row · gravity board · connect four',
 
   'common.settings': 'Settings',
@@ -993,8 +994,7 @@ export const en = {
     'On a square board, take turns choosing a column. A stone falls to the lowest open point.',
   'menu.notes.play2':
     '2–6 players share one device. AI and hints are not available with 3 or more players.',
-  'menu.notes.play3':
-    'Connect 4 on 6×6 and 8×8; connect 5 on 12×12 and 16×16.',
+  'menu.notes.play3': 'Connect 4 on 6×6 and 8×8; connect 5 on 12×12 and 16×16.',
   'menu.notes.play4':
     'Take the middle columns first. Diagonals and double threats are the easiest to miss.',
   'menu.notes.appearance':
@@ -1002,8 +1002,7 @@ export const en = {
   'menu.colophon': 'Keys 1–0 drop · ESC undo · R restart',
 
   'settings.title': 'Settings',
-  'settings.subtitle':
-    'Theme, board, and stone appearance. Changes apply immediately.',
+  'settings.subtitle': 'Theme, board, and stone appearance. Changes apply immediately.',
   'settings.languageHeading': 'Language',
   'settings.languageNote': 'INTERFACE / LANGUAGE',
   'settings.languageHint':
@@ -1084,8 +1083,7 @@ export const en = {
   'game.usedMoves': 'Used {used} / {limit}',
   'game.draws': 'Draws {count}',
   'game.tutorialWrongColumn': 'Try column {col} this time.',
-  'game.puzzleNoWin':
-    'No forced win within the move limit. Restart or press R.',
+  'game.puzzleNoWin': 'No forced win within the move limit. Restart or press R.',
 
   'board.defaultTitle': 'Four in a Row',
   'board.defaultMeta': '{cols} × {rows} · connect {win}',
@@ -1143,8 +1141,7 @@ export const en = {
   'tutorial.allComplete': 'All complete',
   'tutorial.complete': 'Tutorial complete',
   'tutorial.nextLesson': 'Next lesson: {title}',
-  'tutorial.mastered':
-    'You have learned dropping, linking, blocking, and win priority.',
+  'tutorial.mastered': 'You have learned dropping, linking, blocking, and win priority.',
   'tutorial.next': 'Next lesson',
   'tutorial.practice': 'Practice again',
   'tutorial.menu': 'Back to menu',
@@ -1189,10 +1186,14 @@ export const en = {
   'menu.online.left': 'Opponent left',
   'menu.online.error': 'Connection failed',
   'menu.onlineRoom': 'Room {code}',
-  'menu.notes.online1': 'Whoever creates the room hosts and moves first; the opponent joins with the same code.',
-  'menu.notes.online2': 'Moves go device-to-device by default; if a symmetric NAT or corporate network blocks that, switch the room to the WebSocket relay.',
-  'menu.notes.online3': 'Online is 1v1; the board size picked by the host decides this game.',
-  'menu.notes.online4': 'If someone drops, the room stays open — rejoin with the same code to resume.',
+  'menu.notes.online1':
+    'Whoever creates the room hosts and moves first; the opponent joins with the same code.',
+  'menu.notes.online2':
+    'Moves go device-to-device by default; if a symmetric NAT or corporate network blocks that, switch the room to the WebSocket relay.',
+  'menu.notes.online3':
+    'Online is 1v1; the board size picked by the host decides this game.',
+  'menu.notes.online4':
+    'If someone drops, the room stays open — rejoin with the same code to resume.',
 
   'online.host': 'Create room',
   'online.hostNote': 'HOST · you move first',
@@ -1211,14 +1212,18 @@ export const en = {
   'online.cancel': 'Cancel',
   'online.waitingHost': 'Room created, waiting for the opponent…',
   'online.waitingGuest': 'Connecting to the host, waiting for the board…',
-  'online.note.waitingHost': 'Send the room code or link to your opponent; the game starts as soon as they join.',
-  'online.note.waitingGuest': 'Make sure your opponent created this exact room code; you will enter the game once connected.',
+  'online.note.waitingHost':
+    'Send the room code or link to your opponent; the game starts as soon as they join.',
+  'online.note.waitingGuest':
+    'Make sure your opponent created this exact room code; you will enter the game once connected.',
   'online.leave': 'Leave room',
   'online.syncing': 'Connected, syncing the board…',
-  'online.note.syncing': 'The game opens once the board arrives from the host. If nothing happens, try Resync.',
+  'online.note.syncing':
+    'The game opens once the board arrives from the host. If nothing happens, try Resync.',
   'online.resync': 'Resync',
   'online.left': 'Opponent left',
-  'online.note.left': 'The room is still open — your opponent can rejoin with the same code to resume.',
+  'online.note.left':
+    'The room is still open — your opponent can rejoin with the same code to resume.',
   'online.playing': 'Game in progress',
   'online.back': 'Back',
   'online.errorFallback': 'Something went wrong. Please try again.',
@@ -1234,16 +1239,20 @@ export const en = {
     'Moves are forwarded by a relay server, so almost any network works. Slightly higher latency; the relay is built in or one you host yourself.',
   'online.relayUrl': 'Relay URL',
   'online.relayUrlPlaceholder': 'wss://relay.example.com/ws',
-  'online.relayUrlHint': 'Use a ws:// or wss:// address. Leave it empty to use the built-in relay.',
+  'online.relayUrlHint':
+    'Use a ws:// or wss:// address. Leave it empty to use the built-in relay.',
   'online.usingDirect': 'Connection: direct (P2P)',
   'online.usingRelay': 'Connection: relay {host}',
 
   'online.notice.syncing': 'Connected, syncing the board…',
   'online.notice.peerLeft': 'Your opponent left the room. Waiting for them to rejoin…',
-  'online.notice.peerLeftWaiting': 'Your opponent left, but the room stays open: rejoin with the same code to resume.',
-  'online.notice.probe': 'A new connection arrived; checking whether the current opponent is still online…',
+  'online.notice.peerLeftWaiting':
+    'Your opponent left, but the room stays open: rejoin with the same code to resume.',
+  'online.notice.probe':
+    'A new connection arrived; checking whether the current opponent is still online…',
   'online.notice.kickedFull': 'The room is full — the extra player was asked to leave.',
-  'online.notice.syncTimeout': 'Still no board from the host. Try Resync, or leave and rejoin with the same code.',
+  'online.notice.syncTimeout':
+    'Still no board from the host. Try Resync, or leave and rejoin with the same code.',
   'online.notice.resyncing': 'Resyncing the board…',
   'online.notice.reconnecting': 'Connection lost — reconnecting to the relay…',
 
@@ -1251,7 +1260,8 @@ export const en = {
   'online.error.invalidCode': 'Room codes are 5 letters or digits, e.g. 4K7QP.',
   'online.error.connect': 'Could not join the room. Check your network and try again.',
   'online.error.signal': 'Signaling failed ({detail}). Check your network and try again.',
-  'online.error.relay': 'Could not reach the relay ({detail}). Check the address or switch to direct.',
+  'online.error.relay':
+    'Could not reach the relay ({detail}). Check the address or switch to direct.',
   'online.error.relayUrl': 'The relay address must start with ws:// or wss://.',
 
   'game.mode.online': 'Online · {code} · {cols}×{rows}',
@@ -1327,10 +1337,8 @@ export const en = {
     'When the board fills, it scrolls up one row and the top row leaves; play continues.',
   'menu.notes.endless3':
     'The run ends when the AI connects four. Your score is the number of moves you made; the best is saved on this device.',
-  'menu.notes.endless4':
-    'Endless is fixed to Hard and only offers 6×6 and 8×8.',
-  'menu.colophonEndless':
-    'Keys 1–0 drop · R restart · no undo in endless',
+  'menu.notes.endless4': 'Endless is fixed to Hard and only offers 6×6 and 8×8.',
+  'menu.colophonEndless': 'Keys 1–0 drop · R restart · no undo in endless',
 
   'game.mode.endless': 'Endless · {cols}×{rows}',
   'game.turn.defend': 'Your turn · defend',
@@ -1341,16 +1349,14 @@ export const en = {
     other: 'Survived {count} moves',
   },
   'game.aria.endlessProgress': 'Endless progress',
-  'game.endlessNotice.ignoredWin':
-    'Fours do not win here — keep blocking the AI.',
+  'game.endlessNotice.ignoredWin': 'Fours do not win here — keep blocking the AI.',
   'game.endlessNotice.scrolled': 'The board scrolled up one row. Keep going.',
   'game.endlessNotice.winAndScroll':
     'Fours do not win here — the board scrolled up one row. Keep going.',
 
   'board.endlessTitle': 'Endless defense',
   'board.endlessMeta': '{cols} × {rows} · Block the AI',
-  'board.endlessFooter':
-    'ENDLESS · your fours do not win · survive as long as you can',
+  'board.endlessFooter': 'ENDLESS · your fours do not win · survive as long as you can',
 
   'endless.head': 'ENDLESS · {size}×{size}',
   'endless.aiWins': 'The AI connected four',

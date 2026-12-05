@@ -41,9 +41,7 @@ export function Controls({
       {showHint && (
         <button className="ticket" onClick={onHint} disabled={!canHint}>
           <BulbIcon />
-          <span>
-            {hintLoading ? t('controls.thinking') : t('controls.hint')}
-          </span>
+          <span>{hintLoading ? t('controls.thinking') : t('controls.hint')}</span>
         </button>
       )}
       <button

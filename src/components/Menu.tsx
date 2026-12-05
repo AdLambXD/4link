@@ -33,14 +33,7 @@ const BOARD_STYLE_NOTE: Record<BoardStyle, StringKey> = {
 };
 
 export interface MatchConfig {
-  mode:
-    | 'pvp'
-    | 'pve'
-    | 'endless'
-    | 'rotation'
-    | 'puzzle'
-    | 'tutorial'
-    | 'online';
+  mode: 'pvp' | 'pve' | 'endless' | 'rotation' | 'puzzle' | 'tutorial' | 'online';
   /** 旋转模式的对战对象；其他模式忽略。 */
   opponent: 'ai' | 'local';
   difficulty: Difficulty;
@@ -69,10 +62,7 @@ interface MenuProps {
   onResetEndless: () => void;
 }
 
-const PLAYER_COUNTS = Array.from(
-  { length: MAX_PLAYERS - 1 },
-  (_, i) => i + 2,
-);
+const PLAYER_COUNTS = Array.from({ length: MAX_PLAYERS - 1 }, (_, i) => i + 2);
 
 const PLAYER_NOTES = ['DUO', 'TRIO', 'SQUAD', 'FIVE', 'SIX'];
 
@@ -110,7 +100,8 @@ export function Menu({
   onResetEndless,
 }: MenuProps) {
   const { t, tp, text } = useI18n();
-  const firstUnsolved = PUZZLES.find((puzzle) => !puzzleProgress[puzzle.id]?.solved) ?? PUZZLES[0];
+  const firstUnsolved =
+    PUZZLES.find((puzzle) => !puzzleProgress[puzzle.id]?.solved) ?? PUZZLES[0];
   const firstUnsolvedTutorial =
     TUTORIALS.find((lesson) => !tutorialProgress[lesson.id]) ?? TUTORIALS[0];
   const [mode, setMode] = useState<MatchConfig['mode']>(() =>
@@ -123,15 +114,21 @@ export function Menu({
   const [opponent, setOpponent] = useState<'ai' | 'local'>(initial.opponent);
   const [players, setPlayers] = useState(initial.players);
   const [size, setSize] = useState<BoardSize>(initial.size);
-  const [puzzleId, setPuzzleId] = useState(() => getPuzzle(initial.puzzleId)?.id ?? firstUnsolved.id);
+  const [puzzleId, setPuzzleId] = useState(
+    () => getPuzzle(initial.puzzleId)?.id ?? firstUnsolved.id,
+  );
   const [tutorialId, setTutorialId] = useState(
     () => getTutorial(initial.tutorialId)?.id ?? firstUnsolvedTutorial.id,
   );
 
   const selectedPuzzle = getPuzzle(puzzleId) ?? firstUnsolved;
   const selectedTutorial = getTutorial(tutorialId) ?? firstUnsolvedTutorial;
-  const solvedCount = PUZZLES.filter((puzzle) => puzzleProgress[puzzle.id]?.solved).length;
-  const tutorialSolvedCount = TUTORIALS.filter((lesson) => tutorialProgress[lesson.id]).length;
+  const solvedCount = PUZZLES.filter(
+    (puzzle) => puzzleProgress[puzzle.id]?.solved,
+  ).length;
+  const tutorialSolvedCount = TUTORIALS.filter(
+    (lesson) => tutorialProgress[lesson.id],
+  ).length;
   const solvedRecords = PUZZLES.map((puzzle) => puzzleProgress[puzzle.id]).filter(
     (record): record is PuzzleRecord => Boolean(record?.solved),
   );
@@ -149,8 +146,9 @@ export function Menu({
         ? null
         : t(BOARD_STYLE_NOTE[board.style]);
 
-  let step = 0;
-  const num = () => String(++step).padStart(2, '0');
+  // 区块序号只在渲染期生成：用渲染期新建的计数对象，避免闭包内改外部变量
+  const counter = { next: 0 };
+  const num = () => String(++counter.next).padStart(2, '0');
 
   const start = () => {
     if (mode === 'online') return;
@@ -311,7 +309,10 @@ export function Menu({
                     <span className="puzzle-no">
                       NO.{String(lesson.no).padStart(2, '0')}
                     </span>
-                    <span className="puzzle-check" aria-label={done ? t('menu.learnedYes') : t('menu.learnedNo')}>
+                    <span
+                      className="puzzle-check"
+                      aria-label={done ? t('menu.learnedYes') : t('menu.learnedNo')}
+                    >
                       {done ? '✓' : ''}
                     </span>
                   </span>
@@ -363,8 +364,15 @@ export function Menu({
                   aria-pressed={isOn}
                 >
                   <span className="puzzle-card-top">
-                    <span className="puzzle-no">NO.{String(puzzle.no).padStart(2, '0')}</span>
-                    <span className="puzzle-check" aria-label={record?.solved ? t('menu.solvedYes') : t('menu.solvedNo')}>
+                    <span className="puzzle-no">
+                      NO.{String(puzzle.no).padStart(2, '0')}
+                    </span>
+                    <span
+                      className="puzzle-check"
+                      aria-label={
+                        record?.solved ? t('menu.solvedYes') : t('menu.solvedNo')
+                      }
+                    >
                       {record?.solved ? '✓' : ''}
                     </span>
                   </span>
@@ -399,9 +407,7 @@ export function Menu({
                 className={`choice choice-compact${players === count ? ' is-on' : ''}`}
                 onClick={() => setPlayers(count)}
               >
-                <span className="choice-main">
-                  {t('menu.playerCount', { count })}
-                </span>
+                <span className="choice-main">{t('menu.playerCount', { count })}</span>
                 <span className="choice-note">{PLAYER_NOTES[count - 2]}</span>
               </button>
             ))}
@@ -463,9 +469,7 @@ export function Menu({
                     className={`choice${difficulty === level ? ' is-on' : ''}`}
                     onClick={() => setDifficulty(level)}
                   >
-                    <span className="choice-main">
-                      {t(DIFFICULTY_KEYS[level])}
-                    </span>
+                    <span className="choice-main">{t(DIFFICULTY_KEYS[level])}</span>
                     <span className="choice-note">{level.toUpperCase()}</span>
                   </button>
                 ))}
@@ -533,7 +537,9 @@ export function Menu({
         <section className="block">
           <div className="block-head">
             <span className="block-num">{num()}</span>
-            <h2>{mode === 'online' ? t('menu.onlineBoardHeading') : t('menu.boardHeading')}</h2>
+            <h2>
+              {mode === 'online' ? t('menu.onlineBoardHeading') : t('menu.boardHeading')}
+            </h2>
           </div>
           <div className="choices choices-4">
             {BOARD_SIZES.map((boardSize) => (
@@ -605,11 +611,7 @@ export function Menu({
           <span className="block-num">{num()}</span>
           <h2>{t('menu.appearanceHeading')}</h2>
         </div>
-        <button
-          type="button"
-          className="appearance-card"
-          onClick={onOpenSettings}
-        >
+        <button type="button" className="appearance-card" onClick={onOpenSettings}>
           <span
             className="appearance-preview"
             style={{
@@ -623,9 +625,7 @@ export function Menu({
               style={{
                 backgroundColor: board.face ?? skin.vars['--board-face'],
                 borderColor: skin.vars['--board-edge'],
-                backgroundImage: board.image
-                  ? `url("${board.image}")`
-                  : undefined,
+                backgroundImage: board.image ? `url("${board.image}")` : undefined,
               }}
             >
               {PLAYER_NUMBERS.slice(0, 3).map((player) => {
@@ -650,15 +650,10 @@ export function Menu({
             <span className="choice-main">
               {t('menu.skinTheme', { name: text(skin.name) })}
             </span>
-            <span className="choice-note">
-              {t('menu.skinNote', { name: skin.note })}
-            </span>
+            <span className="choice-note">{t('menu.skinNote', { name: skin.note })}</span>
             <span className="appearance-meta">
               {boardNote || customPieces
-                ? [
-                    boardNote,
-                    customPieces ? t('menu.customPieces') : null,
-                  ]
+                ? [boardNote, customPieces ? t('menu.customPieces') : null]
                     .filter(Boolean)
                     .join(' · ')
                 : t('menu.appearanceMeta')}
@@ -704,9 +699,7 @@ export function Menu({
             {t(ONLINE_STATUS_KEYS[online.phase])}
           </span>
           <span className="score-draw">
-            {online.code
-              ? t('menu.onlineRoom', { code: online.code })
-              : '1v1 · WebRTC'}
+            {online.code ? t('menu.onlineRoom', { code: online.code }) : '1v1 · WebRTC'}
           </span>
         </div>
       ) : mode === 'endless' ? (
@@ -750,9 +743,7 @@ export function Menu({
             {solvedCount} / {PUZZLES.length}
           </span>
           <span className="score-draw">
-            {bestSolved === null
-              ? t('menu.bestNone')
-              : tp('menu.bestMoves', bestSolved)}
+            {bestSolved === null ? t('menu.bestNone') : tp('menu.bestMoves', bestSolved)}
           </span>
         </div>
       ) : mode === 'rotation' ? (

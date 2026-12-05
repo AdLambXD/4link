@@ -135,7 +135,11 @@ let deadline = 0;
 let aborted = false;
 let salt = 1;
 
-function reset(e: Engine, inputBoard: readonly number[], inputHeights: readonly number[]): void {
+function reset(
+  e: Engine,
+  inputBoard: readonly number[],
+  inputHeights: readonly number[],
+): void {
   for (let i = 0; i < e.cellCount; i++) e.board[i] = inputBoard[i] | 0;
   for (let c = 0; c < e.cols; c++) e.heights[c] = inputHeights[c] | 0;
 
@@ -163,7 +167,8 @@ function winsAt(e: Engine, row: number, col: number, player: DuoPlayer): boolean
       for (let i = 1; i < win; i++) {
         const r = row + dr * sign * i;
         const c = col + dc * sign * i;
-        if (r < 0 || r >= rows || c < 0 || c >= cols || board[r * cols + c] !== player) break;
+        if (r < 0 || r >= rows || c < 0 || c >= cols || board[r * cols + c] !== player)
+          break;
         n++;
       }
     }
@@ -419,8 +424,7 @@ function resolveConfig(
   const cols = heights.length || DEFAULT_CONFIG.cols;
   const rows = cols > 0 ? Math.round(board.length / cols) : DEFAULT_CONFIG.rows;
   const win =
-    (SIZE_WIN as Record<number, number>)[cols] ??
-    Math.min(4, Math.max(cols, rows));
+    (SIZE_WIN as Record<number, number>)[cols] ?? Math.min(4, Math.max(cols, rows));
   return { cols, rows, win: Math.min(win, Math.max(cols, rows)), players: 2 };
 }
 

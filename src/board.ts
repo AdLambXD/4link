@@ -40,14 +40,10 @@ export const MAX_BOARD_VEIL = 0.85;
 /** 棋盘背景压缩后的 data URL 长度上限（字符数）。 */
 export const MAX_BOARD_DATA_URL_LENGTH = 1_200_000;
 
-const IMAGE_DATA_URL =
-  /^data:image\/(?:png|jpeg|webp);base64,[a-z0-9+/]+=*$/i;
+const IMAGE_DATA_URL = /^data:image\/(?:png|jpeg|webp);base64,[a-z0-9+/]+=*$/i;
 
 export function isBoardStyle(value: unknown): value is BoardStyle {
-  return (
-    typeof value === 'string' &&
-    (BOARD_STYLES as readonly string[]).includes(value)
-  );
+  return typeof value === 'string' && (BOARD_STYLES as readonly string[]).includes(value);
 }
 
 export function isBoardImageDataUrl(value: unknown): value is string {
@@ -73,9 +69,7 @@ function asRecord(value: unknown): Record<string, unknown> {
 }
 
 /** 只保留合法字段，防止损坏的 localStorage 污染棋盘。 */
-export function sanitizeBoardCustomization(
-  value: unknown,
-): BoardCustomization {
+export function sanitizeBoardCustomization(value: unknown): BoardCustomization {
   const source = asRecord(value);
   return {
     style: isBoardStyle(source.style) ? source.style : DEFAULT_BOARD.style,
@@ -87,8 +81,6 @@ export function sanitizeBoardCustomization(
 
 export function hasBoardCustomization(board: BoardCustomization): boolean {
   return (
-    board.style !== DEFAULT_BOARD.style ||
-    board.face !== null ||
-    board.image !== null
+    board.style !== DEFAULT_BOARD.style || board.face !== null || board.image !== null
   );
 }

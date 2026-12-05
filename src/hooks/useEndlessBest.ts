@@ -62,17 +62,14 @@ export function useEndlessBest() {
     }
   }, [best]);
 
-  const recordBest = useCallback(
-    (size: EndlessSize, moves: number, scrolls: number) => {
-      setBest((prev) => {
-        const current = prev[size];
-        const next = { moves: count(moves), scrolls: count(scrolls) };
-        if (current && current.moves >= next.moves) return prev;
-        return { ...prev, [size]: next };
-      });
-    },
-    [],
-  );
+  const recordBest = useCallback((size: EndlessSize, moves: number, scrolls: number) => {
+    setBest((prev) => {
+      const current = prev[size];
+      const next = { moves: count(moves), scrolls: count(scrolls) };
+      if (current && current.moves >= next.moves) return prev;
+      return { ...prev, [size]: next };
+    });
+  }, []);
 
   const reset = useCallback(() => setBest({}), []);
 

@@ -13,8 +13,7 @@ const explicitBase = env.BASE_PATH?.trim();
 const appBuild = env.APP_BUILD === '1';
 const base = appBuild
   ? './'
-  : explicitBase ||
-    (env.GITHUB_ACTIONS && repo && !isUserSite ? `/${repo}/` : '/');
+  : explicitBase || (env.GITHUB_ACTIONS && repo && !isUserSite ? `/${repo}/` : '/');
 
 export default defineConfig({
   base,

@@ -154,14 +154,9 @@ describe('chooseMove', () => {
     board[1] = 1;
     board[2] = 1;
 
-    const result = chooseMove(
-      board,
-      [1, 1, 1, 0, 0, 0],
-      1,
-      'normal',
-      undefined,
-      { ignoreWinFor: 2 },
-    );
+    const result = chooseMove(board, [1, 1, 1, 0, 0, 0], 1, 'normal', undefined, {
+      ignoreWinFor: 2,
+    });
 
     expect(result.col).toBe(3);
   });

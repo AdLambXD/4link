@@ -3,8 +3,7 @@ import type { Messages } from '../messages';
 /** العربية */
 export const ar = {
   'app.title': '4Link · أربعة في صف',
-  'app.description':
-    '4Link: صِل أربعة على لوح جذب 6×6. أفلِت، كدِّس، واصِل.',
+  'app.description': '4Link: صِل أربعة على لوح جذب 6×6. أفلِت، كدِّس، واصِل.',
   'app.kicker': 'أربعة في صف · لوح جذب · صِل أربعة',
 
   'common.settings': 'الإعدادات',
@@ -81,20 +80,16 @@ export const ar = {
     'ستة دروس تغطي الجذب والصفوف الأفقية والعمودية والقطرية والصدّ وأولوية الفوز.',
   'menu.notes.tutorial3':
     'يُحفظ التقدّم على هذا الجهاز. يمكنك إعادة الدرس الحالي في أي وقت.',
-  'menu.notes.puzzle1':
-    'كل لغز موقف غير مكتمل. صِل العدد المطلوب ضمن حد النقلات لتفوز.',
+  'menu.notes.puzzle1': 'كل لغز موقف غير مكتمل. صِل العدد المطلوب ضمن حد النقلات لتفوز.',
   'menu.notes.puzzle2':
     'تلعب دائمًا أولًا ويدافع الذكاء الاصطناعي. سيؤخر الخسارة قدر ما يستطيع.',
-  'menu.notes.puzzle3':
-    'تُحسب نقلاتك فقط. تشير التلميحات إلى فوز محتوم إن وُجد.',
-  'menu.notes.puzzle4':
-    'يُحفظ تقدّم الحل وأفضل النتائج على هذا الجهاز.',
+  'menu.notes.puzzle3': 'تُحسب نقلاتك فقط. تشير التلميحات إلى فوز محتوم إن وُجد.',
+  'menu.notes.puzzle4': 'يُحفظ تقدّم الحل وأفضل النتائج على هذا الجهاز.',
   'menu.notes.play1':
     'على لوح مربع، اختاروا عمودًا بالتناوب. يسقط الحجر إلى أدنى نقطة فارغة.',
   'menu.notes.play2':
     'يتشارك 2–6 لاعبين جهازًا واحدًا. لا يتوفر الذكاء الاصطناعي والتلميحات مع 3 لاعبين أو أكثر.',
-  'menu.notes.play3':
-    'صِل 4 على 6×6 و8×8؛ وصِل 5 على 12×12 و16×16.',
+  'menu.notes.play3': 'صِل 4 على 6×6 و8×8؛ وصِل 5 على 12×12 و16×16.',
   'menu.notes.play4':
     'ابدأ بالأعمدة الوسطى. الصفوف القطرية والتهديدات المزدوجة هي الأسهل في التفويت.',
   'menu.notes.appearance':
@@ -105,8 +100,7 @@ export const ar = {
   'settings.subtitle': 'السمة واللوح ومظهر الأحجار. تُطبَّق التغييرات فورًا.',
   'settings.languageHeading': 'اللغة',
   'settings.languageNote': 'الواجهة / اللغة',
-  'settings.languageHint':
-    'يتبع المتصفح افتراضيًا. يُحفظ الاختيار اليدوي على هذا الجهاز.',
+  'settings.languageHint': 'يتبع المتصفح افتراضيًا. يُحفظ الاختيار اليدوي على هذا الجهاز.',
   'settings.themeHeading': 'سمة الموقع',
   'settings.themeNote': 'اللون / الورق / اللوح',
   'settings.scheme.dark': 'داكن',
@@ -126,8 +120,7 @@ export const ar = {
   'settings.resetPieces': 'إعادة الكل إلى السمة',
   'settings.boardHeading': 'اللوح',
   'settings.boardNote': 'الشبكة / الخلفية',
-  'settings.boardHint':
-    'نمط الشبكة يغيّر الرسم فقط، لا نقاط التقاطع ولا النقلات.',
+  'settings.boardHint': 'نمط الشبكة يغيّر الرسم فقط، لا نقاط التقاطع ولا النقلات.',
   'settings.boardStyleAria': 'نمط شبكة اللوح',
   'settings.boardStyle.clean': 'نظيف',
   'settings.boardStyle.handdrawn': 'مرسوم يدويًا',
@@ -144,8 +137,7 @@ export const ar = {
   'settings.uploadBackground': 'رفع خلفية',
   'settings.changeBackground': 'تغيير الخلفية',
   'settings.veil': 'حجاب الخلفية',
-  'settings.boardSupport':
-    'PNG / JPG / WebP، حتى 12 ميغابايت. يُحفظ على هذا الجهاز.',
+  'settings.boardSupport': 'PNG / JPG / WebP، حتى 12 ميغابايت. يُحفظ على هذا الجهاز.',
   'settings.resetBoard': 'إعادة اللوح',
   'settings.saved': 'حُفظ المظهر على هذا الجهاز',
   'settings.done': 'تم',
@@ -188,8 +180,7 @@ export const ar = {
   'game.usedMoves': 'المستخدم {used} / {limit}',
   'game.draws': 'التعادلات {count}',
   'game.tutorialWrongColumn': 'جرّب العمود {col} هذه المرة.',
-  'game.puzzleNoWin':
-    'لا يوجد فوز محتوم ضمن حد النقلات. أعد البدء أو اضغط R.',
+  'game.puzzleNoWin': 'لا يوجد فوز محتوم ضمن حد النقلات. أعد البدء أو اضغط R.',
 
   'board.defaultTitle': 'أربعة في صف',
   'board.defaultMeta': '{cols} × {rows} · صِل {win}',
@@ -297,10 +288,8 @@ export const ar = {
   'menu.startRotation': 'بدء مباراة الدوران',
   'menu.notes.rotation1':
     'بعد كل نقلة يدور اللوح 90° باتجاه عقارب الساعة وتستقر الأحجار نحو الأسفل الجديد.',
-  'menu.notes.rotation2':
-    'الصف المتكوّن من الدوران أو السقوط يفوز أيضًا — لأي لاعب.',
-  'menu.notes.rotation3':
-    'إذا أكمل اللاعبان صفًا في الوقت نفسه، يفوز من لعب النقلة.',
+  'menu.notes.rotation2': 'الصف المتكوّن من الدوران أو السقوط يفوز أيضًا — لأي لاعب.',
+  'menu.notes.rotation3': 'إذا أكمل اللاعبان صفًا في الوقت نفسه، يفوز من لعب النقلة.',
   'menu.notes.rotation4':
     'إذا فازت النقلة فورًا أو ملأت اللوح، فلا دوران؛ تنتهي اللعبة مباشرة.',
   'game.mode.rotation': 'الدوران · {cols}×{rows}',
@@ -339,8 +328,7 @@ export const ar = {
   'menu.online.left': 'غادر الخصم',
   'menu.online.error': 'فشل الاتصال',
   'menu.onlineRoom': 'الغرفة {code}',
-  'menu.notes.online1':
-    'من ينشئ الغرفة يستضيف ويلعب أولًا؛ ينضم الخصم بالرمز نفسه.',
+  'menu.notes.online1': 'من ينشئ الغرفة يستضيف ويلعب أولًا؛ ينضم الخصم بالرمز نفسه.',
   'menu.notes.online2':
     'تنتقل النقلات مباشرة بين الجهازين افتراضيًا؛ إذا منعها NAT المتماثل أو شبكة الشركة، فبدّل الغرفة إلى مرحّل WebSocket.',
   'menu.notes.online3':
@@ -375,8 +363,7 @@ export const ar = {
     'تُفتح اللعبة عندما يصل اللوح من المضيف. إذا لم يحدث شيء، جرّب إعادة المزامنة.',
   'online.resync': 'إعادة المزامنة',
   'online.left': 'غادر الخصم',
-  'online.note.left':
-    'الغرفة ما زالت مفتوحة — يمكن لخصمك العودة بالرمز نفسه للمتابعة.',
+  'online.note.left': 'الغرفة ما زالت مفتوحة — يمكن لخصمك العودة بالرمز نفسه للمتابعة.',
   'online.playing': 'المباراة جارية',
   'online.back': 'رجوع',
   'online.errorFallback': 'حدث خطأ ما. حاول مرة أخرى.',
@@ -401,8 +388,7 @@ export const ar = {
   'online.notice.peerLeft': 'غادر خصمك الغرفة. بانتظار عودته…',
   'online.notice.peerLeftWaiting':
     'غادر خصمك، لكن الغرفة تبقى مفتوحة: أعد الانضمام بالرمز نفسه للمتابعة.',
-  'online.notice.probe':
-    'وصل اتصال جديد؛ جارٍ التحقق مما إذا كان الخصم الحالي متصلًا…',
+  'online.notice.probe': 'وصل اتصال جديد؛ جارٍ التحقق مما إذا كان الخصم الحالي متصلًا…',
   'online.notice.kickedFull': 'الغرفة ممتلئة — طُلب من اللاعب الإضافي المغادرة.',
   'online.notice.syncTimeout':
     'لم يصل اللوح من المضيف بعد. جرّب إعادة المزامنة، أو اخرج وأعد الانضمام بالرمز نفسه.',
@@ -411,10 +397,8 @@ export const ar = {
 
   'online.error.roomFull': 'الغرفة ممتلئة: مباراة 1 ضد 1 هذه بدأت بالفعل.',
   'online.error.invalidCode': 'رموز الغرف 5 أحرف أو أرقام، مثل 4K7QP.',
-  'online.error.connect':
-    'تعذّر الانضمام إلى الغرفة. تحقق من شبكتك وحاول مجددًا.',
-  'online.error.signal':
-    'فشلت الإشارة ({detail}). تحقق من شبكتك وحاول مجددًا.',
+  'online.error.connect': 'تعذّر الانضمام إلى الغرفة. تحقق من شبكتك وحاول مجددًا.',
+  'online.error.signal': 'فشلت الإشارة ({detail}). تحقق من شبكتك وحاول مجددًا.',
   'online.error.relay':
     'تعذّر الوصول إلى المرحّل ({detail}). تحقق من العنوان أو بدّل إلى المباشر.',
   'online.error.relayUrl': 'يجب أن يبدأ عنوان المرحّل بـ ws:// أو wss://.',
@@ -433,10 +417,8 @@ export const ar = {
   'board.onlineMeta': '{cols} × {rows} · الغرفة {code}',
   'board.onlineFooterHost': 'عبر الإنترنت · المضيف يلعب أولًا · P2P',
   'board.onlineFooterGuest': 'عبر الإنترنت · تلعب ثانيًا · P2P',
-  'board.onlineFooterHostRelay':
-    'عبر الإنترنت · المضيف يلعب أولًا · مرحّل WebSocket',
-  'board.onlineFooterGuestRelay':
-    'عبر الإنترنت · تلعب ثانيًا · مرحّل WebSocket',
+  'board.onlineFooterHostRelay': 'عبر الإنترنت · المضيف يلعب أولًا · مرحّل WebSocket',
+  'board.onlineFooterGuestRelay': 'عبر الإنترنت · تلعب ثانيًا · مرحّل WebSocket',
 
   'result.opponentWins': 'فاز الخصم',
   'result.rematchPending': 'طُلبت مباراة إعادة — بانتظار الخصم.',
@@ -471,10 +453,8 @@ export const ar = {
     'عند امتلاء اللوح يتحرك صفًا واحدًا للأعلى ويخرج الصف العلوي؛ تستمر اللعبة.',
   'menu.notes.endless3':
     'تنتهي الجولة عندما يصل الذكاء الاصطناعي إلى أربعة. نتيجتك هي عدد نقلاتك؛ يُحفظ الأفضل على هذا الجهاز.',
-  'menu.notes.endless4':
-    'الوضع اللانهائي ثابت على «صعب» ولا يقدم إلا 6×6 و8×8.',
-  'menu.colophonEndless':
-    'المفاتيح 1–0 للإفلات · R لإعادة البدء · لا تراجع في اللانهائي',
+  'menu.notes.endless4': 'الوضع اللانهائي ثابت على «صعب» ولا يقدم إلا 6×6 و8×8.',
+  'menu.colophonEndless': 'المفاتيح 1–0 للإفلات · R لإعادة البدء · لا تراجع في اللانهائي',
 
   'game.mode.endless': 'بلا نهاية · {cols}×{rows}',
   'game.turn.defend': 'دورك · دافع',
@@ -489,16 +469,14 @@ export const ar = {
     other: 'صمدت {count} نقلة',
   },
   'game.aria.endlessProgress': 'تقدّم الوضع اللانهائي',
-  'game.endlessNotice.ignoredWin':
-    'هنا الأربعات لا تفوز — واصل صدّ الذكاء الاصطناعي.',
+  'game.endlessNotice.ignoredWin': 'هنا الأربعات لا تفوز — واصل صدّ الذكاء الاصطناعي.',
   'game.endlessNotice.scrolled': 'تحرك اللوح صفًا للأعلى. واصل.',
   'game.endlessNotice.winAndScroll':
     'هنا الأربعات لا تفوز — تحرك اللوح صفًا للأعلى. واصل.',
 
   'board.endlessTitle': 'دفاع بلا نهاية',
   'board.endlessMeta': '{cols} × {rows} · صُدّ الذكاء الاصطناعي',
-  'board.endlessFooter':
-    'بلا نهاية · أربعتك لا تفوز · اصمد أطول وقت ممكن',
+  'board.endlessFooter': 'بلا نهاية · أربعتك لا تفوز · اصمد أطول وقت ممكن',
 
   'endless.head': 'بلا نهاية · {size}×{size}',
   'endless.aiWins': 'وصل الذكاء الاصطناعي إلى أربعة',

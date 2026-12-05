@@ -26,10 +26,7 @@ export function TutorialCoach({
       : text(lesson.steps[stepIndex]?.prompt ?? lesson.done);
 
   return (
-    <section
-      className={`tutorial-coach${complete ? ' is-done' : ''}`}
-      aria-live="polite"
-    >
+    <section className={`tutorial-coach${complete ? ' is-done' : ''}`} aria-live="polite">
       <div className="tutorial-coach-head">
         <span className="tutorial-coach-no">
           {t('tutorial.head', {
@@ -37,9 +34,7 @@ export function TutorialCoach({
           })}
         </span>
         <span className="tutorial-progress-text">
-          {complete
-            ? t('coach.complete')
-            : t('coach.steps', { current, total })}
+          {complete ? t('coach.complete') : t('coach.steps', { current, total })}
         </span>
       </div>
 

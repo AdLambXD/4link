@@ -75,9 +75,9 @@ export function OnlinePanel({
   };
 
   const submitJoin = () => {
-    const code = input.trim();
-    if (!code) return;
-    onJoin(code);
+    const trimmed = input.trim();
+    if (!trimmed) return;
+    onJoin(trimmed);
   };
 
   const roomCodeField = code ? (

@@ -11,8 +11,7 @@ export function LanguageSwitch({ variant = 'compact' }: LanguageSwitchProps) {
   const { locale, setLocale, t } = useI18n();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const current =
-    LANGUAGES.find((language) => language.id === locale) ?? LANGUAGES[0];
+  const current = LANGUAGES.find((language) => language.id === locale) ?? LANGUAGES[0];
 
   // 点击外部或按 Esc 关闭弹出菜单。
   useEffect(() => {
@@ -77,11 +76,7 @@ export function LanguageSwitch({ variant = 'compact' }: LanguageSwitchProps) {
       </button>
 
       {open && (
-        <div
-          className="lang-pop"
-          role="listbox"
-          aria-label={t('language.groupAria')}
-        >
+        <div className="lang-pop" role="listbox" aria-label={t('language.groupAria')}>
           {LANGUAGES.map((language) => {
             const selected = language.id === locale;
             return (

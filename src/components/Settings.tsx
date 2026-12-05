@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ChangeEvent,
-  type CSSProperties,
-} from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties } from 'react';
 import { CloseIcon } from './Icons';
 import { LanguageSwitch } from './LanguageSwitch';
 import {
@@ -55,10 +49,7 @@ const PLAYER_ROLE_KEYS: Record<PlayerNumber, StringKey> = {
   6: 'settings.role.player',
 };
 
-const BOARD_STYLE_META: Record<
-  BoardStyle,
-  { nameKey: StringKey; note: string }
-> = {
+const BOARD_STYLE_META: Record<BoardStyle, { nameKey: StringKey; note: string }> = {
   clean: { nameKey: 'settings.boardStyle.clean', note: 'CLEAN' },
   handdrawn: { nameKey: 'settings.boardStyle.handdrawn', note: 'SKETCH' },
   dotted: { nameKey: 'settings.boardStyle.dotted', note: 'DOTS' },
@@ -79,9 +70,7 @@ const IMAGE_ERROR_KEYS: Record<ImageErrorCode, StringKey> = {
 /** 设置面板里的格线小样；每种样式用同一套 40×40 缩略图。 */
 function BoardStylePreview({ style }: { style: BoardStyle }) {
   const dots = [7, 13.5, 20, 26.5, 33];
-  const grid = (
-    <path d="M14 7v26M26 7v26M7 14h26M7 26h26" />
-  );
+  const grid = <path d="M14 7v26M26 7v26M7 14h26M7 26h26" />;
   return (
     <span className="board-style-preview" aria-hidden="true">
       <svg viewBox="0 0 40 40" fill="none">
@@ -117,9 +106,7 @@ function BoardStylePreview({ style }: { style: BoardStyle }) {
             />
             <g fill="var(--board-dot)">
               {dots.map((x) =>
-                dots.map((y) => (
-                  <circle key={`${x}-${y}`} cx={x} cy={y} r="0.85" />
-                )),
+                dots.map((y) => <circle key={`${x}-${y}`} cx={x} cy={y} r="0.85" />),
               )}
             </g>
           </>
@@ -171,10 +158,7 @@ function BoardStylePreview({ style }: { style: BoardStyle }) {
   );
 }
 
-function stoneStyle(
-  color: string,
-  image: string | null,
-): CSSProperties {
+function stoneStyle(color: string, image: string | null): CSSProperties {
   return {
     backgroundColor: color,
     backgroundImage: image ? `url("${image}")` : undefined,
@@ -320,16 +304,11 @@ export function Settings({
           </button>
         </header>
 
-        <section
-          className="settings-section"
-          aria-labelledby="language-heading"
-        >
+        <section className="settings-section" aria-labelledby="language-heading">
           <div className="settings-section-head">
             <span className="settings-num">01</span>
             <h3 id="language-heading">{t('settings.languageHeading')}</h3>
-            <span className="settings-section-note">
-              {t('settings.languageNote')}
-            </span>
+            <span className="settings-section-note">{t('settings.languageNote')}</span>
           </div>
           <p className="settings-hint">{t('settings.languageHint')}</p>
           <LanguageSwitch variant="full" />
@@ -339,9 +318,7 @@ export function Settings({
           <div className="settings-section-head">
             <span className="settings-num">02</span>
             <h3 id="theme-heading">{t('settings.themeHeading')}</h3>
-            <span className="settings-section-note">
-              {t('settings.themeNote')}
-            </span>
+            <span className="settings-section-note">{t('settings.themeNote')}</span>
           </div>
 
           <div className="theme-grid">
@@ -409,9 +386,7 @@ export function Settings({
           <div className="settings-section-head">
             <span className="settings-num">03</span>
             <h3 id="pieces-heading">{t('settings.piecesHeading')}</h3>
-            <span className="settings-section-note">
-              {t('settings.piecesNote')}
-            </span>
+            <span className="settings-section-note">{t('settings.piecesNote')}</span>
           </div>
           <p className="settings-hint">{t('settings.piecesHint')}</p>
 
@@ -446,9 +421,7 @@ export function Settings({
                     <input
                       type="color"
                       value={color}
-                      onChange={(event) =>
-                        onPieceColorChange(player, event.target.value)
-                      }
+                      onChange={(event) => onPieceColorChange(player, event.target.value)}
                       aria-label={t('settings.pieceColorAria', { player })}
                     />
                     <code>{color.toUpperCase()}</code>
@@ -463,15 +436,11 @@ export function Settings({
                       {t('common.followTheme')}
                     </button>
                   ) : (
-                    <span className="piece-follow-note">
-                      {t('common.themeColor')}
-                    </span>
+                    <span className="piece-follow-note">{t('common.themeColor')}</span>
                   )}
 
                   <span className="piece-image-actions">
-                    <label
-                      className={`piece-upload${disabled ? ' is-disabled' : ''}`}
-                    >
+                    <label className={`piece-upload${disabled ? ' is-disabled' : ''}`}>
                       <input
                         type="file"
                         accept="image/png,image/jpeg,image/webp"
@@ -520,9 +489,7 @@ export function Settings({
           <div className="settings-section-head">
             <span className="settings-num">04</span>
             <h3 id="board-heading">{t('settings.boardHeading')}</h3>
-            <span className="settings-section-note">
-              {t('settings.boardNote')}
-            </span>
+            <span className="settings-section-note">{t('settings.boardNote')}</span>
           </div>
 
           <p className="settings-hint">{t('settings.boardHint')}</p>
@@ -545,9 +512,7 @@ export function Settings({
                 >
                   <BoardStylePreview style={style} />
                   <span className="board-style-copy">
-                    <span className="board-style-name">
-                      {t(meta.nameKey)}
-                    </span>
+                    <span className="board-style-name">{t(meta.nameKey)}</span>
                     <span className="board-style-note">{meta.note}</span>
                   </span>
                   <span className="theme-check" aria-hidden="true">
@@ -563,16 +528,12 @@ export function Settings({
               className="board-swatch"
               style={{
                 backgroundColor: boardFace,
-                backgroundImage: board.image
-                  ? `url("${board.image}")`
-                  : undefined,
+                backgroundImage: board.image ? `url("${board.image}")` : undefined,
               }}
               aria-hidden="true"
             />
             <span className="board-custom-copy">
-              <span className="board-custom-title">
-                {t('settings.boardBackground')}
-              </span>
+              <span className="board-custom-title">{t('settings.boardBackground')}</span>
               <span className="board-custom-note">
                 {board.image
                   ? t('settings.boardImage')
@@ -602,15 +563,11 @@ export function Settings({
                 {t('common.followTheme')}
               </button>
             ) : (
-              <span className="piece-follow-note">
-                {t('common.themeColor')}
-              </span>
+              <span className="piece-follow-note">{t('common.themeColor')}</span>
             )}
 
             <span className="piece-image-actions">
-              <label
-                className={`piece-upload${boardBusy ? ' is-disabled' : ''}`}
-              >
+              <label className={`piece-upload${boardBusy ? ' is-disabled' : ''}`}>
                 <input
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
@@ -644,9 +601,7 @@ export function Settings({
                 max={85}
                 step={5}
                 value={Math.round(board.veil * 100)}
-                onChange={(event) =>
-                  onBoardVeilChange(Number(event.target.value) / 100)
-                }
+                onChange={(event) => onBoardVeilChange(Number(event.target.value) / 100)}
               />
               <code>{Math.round(board.veil * 100)}%</code>
             </label>

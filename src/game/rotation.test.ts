@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createPositionState } from './puzzle';
-import {
-  findAnyLine,
-  playRotation,
-  rotateClockwise,
-  settle,
-} from './rotation';
+import { findAnyLine, playRotation, rotateClockwise, settle } from './rotation';
 import type { Cell, GameState } from './rules';
 import { makeConfig } from './rules';
 
@@ -35,11 +30,7 @@ function isGravityValid(state: GameState): boolean {
 describe('顺时针旋转', () => {
   it('3×3 的映射符合顺时针 90°', () => {
     const board: Cell[] = [1, 2, 3, 4, 5, 6, 0, 1, 2];
-    expect(rotateClockwise(board, 3, 3)).toEqual([
-      3, 6, 2,
-      2, 5, 1,
-      1, 4, 0,
-    ]);
+    expect(rotateClockwise(board, 3, 3)).toEqual([3, 6, 2, 2, 5, 1, 1, 4, 0]);
   });
 
   it('旋转四次回到原样', () => {
@@ -60,14 +51,7 @@ describe('顺时针旋转', () => {
 
 describe('旋转模式落子', () => {
   it('落子瞬间成四时直接结束，不再旋转', () => {
-    const state = fromRows([
-      '......',
-      '......',
-      '......',
-      '......',
-      '......',
-      'XXX..O',
-    ]);
+    const state = fromRows(['......', '......', '......', '......', '......', 'XXX..O']);
     const applied = playRotation(state, 3);
 
     expect(applied.rotated).toBe(false);
@@ -77,14 +61,7 @@ describe('旋转模式落子', () => {
   });
 
   it('普通落子后旋转并塌落，轮次顺延', () => {
-    const state = fromRows([
-      '......',
-      '......',
-      '......',
-      '......',
-      '......',
-      '......',
-    ]);
+    const state = fromRows(['......', '......', '......', '......', '......', '......']);
     const applied = playRotation(state, 0);
 
     expect(applied.rotated).toBe(true);
@@ -106,14 +83,7 @@ describe('旋转模式落子', () => {
   });
 
   it('落子瞬间结束时不产生动画元数据', () => {
-    const state = fromRows([
-      '......',
-      '......',
-      '......',
-      '......',
-      '......',
-      'XXX..O',
-    ]);
+    const state = fromRows(['......', '......', '......', '......', '......', 'XXX..O']);
     const applied = playRotation(state, 3);
 
     expect(applied.dropped).toBeNull();
@@ -121,14 +91,7 @@ describe('旋转模式落子', () => {
   });
 
   it('falls 让每颗棋子从旋转后的位置接着下落', () => {
-    const state = fromRows([
-      '......',
-      '......',
-      '..X...',
-      '.XO...',
-      'XOO...',
-      'XOO..X',
-    ]);
+    const state = fromRows(['......', '......', '..X...', '.XO...', 'XOO...', 'XOO..X']);
     const applied = playRotation(state, 2);
     expect(applied.dropped).not.toBeNull();
     expect(applied.falls).not.toBeNull();
@@ -147,14 +110,7 @@ describe('旋转模式落子', () => {
 
   it('旋转后形成的四连算胜利，并重新映射连线', () => {
     // 每一行的最左棋子都是先手；旋转 + 塌落后会拼成底行五连。
-    const state = fromRows([
-      '......',
-      '......',
-      '..X...',
-      '.XO...',
-      'XOO...',
-      'XOO..X',
-    ]);
+    const state = fromRows(['......', '......', '..X...', '.XO...', 'XOO...', 'XOO..X']);
     const applied = playRotation(state, 2);
 
     expect(applied.rotated).toBe(true);
@@ -168,14 +124,7 @@ describe('旋转模式落子', () => {
 
   it('旋转后形成的对手四连同样判对手胜利', () => {
     const state = fromRows(
-      [
-        '......',
-        '......',
-        '...O..',
-        '...XO.',
-        '...XXO',
-        '...XXO',
-      ],
+      ['......', '......', '...O..', '...XO.', '...XXO', '...XXO'],
       2,
     );
     const applied = playRotation(state, 3);
@@ -189,12 +138,8 @@ describe('旋转模式落子', () => {
     const found = findAnyLine(
       // 让双方都有连线的盘面：第 0 行先手四连，第 1 行后手四连。
       [
-        1, 1, 1, 1, 0, 0,
-        2, 2, 2, 2, 0, 0,
-        0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0,
+        1, 1, 1, 1, 0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0,
       ] as Cell[],
       config,
       [1, 2],
@@ -204,14 +149,7 @@ describe('旋转模式落子', () => {
   });
 
   it('非法落子返回原状态', () => {
-    const state = fromRows([
-      '......',
-      '......',
-      '......',
-      '......',
-      '......',
-      '......',
-    ]);
+    const state = fromRows(['......', '......', '......', '......', '......', '......']);
     expect(playRotation(state, 9).state).toBe(state);
   });
 });
