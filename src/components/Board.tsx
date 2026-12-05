@@ -2,6 +2,7 @@ import { useState, type CSSProperties } from 'react';
 import type { BoardStyle } from '../board';
 import { colLabel, idx, type Cell, type GameState } from '../game/rules';
 import { useI18n } from '../i18n';
+import { dropDurationMs, settleDelayMs, settleDurationMs } from '../lib/motion';
 
 /** 旋转动画的三个阶段：落子、旋转、塌落。 */
 export interface BoardRotationFx {
@@ -28,6 +29,10 @@ interface BoardProps {
   boardStyle?: BoardStyle;
   /** 旋转模式的过渡画面；有值时覆盖当前棋盘并播放旋转 / 塌落动画。 */
   rotationFx?: BoardRotationFx | null;
+  /** 每落地一次自增，用来重新触发棋盘的下沉动画。 */
+  impactSeq?: number;
+  /** 为真时不为最后一颗棋子重播下落动画（旋转塌落已经播过）。 */
+  suppressDrop?: boolean;
 }
 
 /** 星位：按棋盘大小取靠边的四个点，偶数盘不强行放中心。 */
@@ -174,6 +179,8 @@ export function Board({
   footer,
   boardStyle = 'clean',
   rotationFx = null,
+  impactSeq = 0,
+  suppressDrop = false,
 }: BoardProps) {
   const { t } = useI18n();
   const [hover, setHover] = useState<number | null>(null);
@@ -209,7 +216,7 @@ export function Board({
   });
 
   return (
-    <div className="board-frame">
+    <div className={`board-frame${impactSeq > 0 ? (impactSeq % 2 === 1 ? ' impact-a' : ' impact-b') : ''}`}>
       <div className="board-meta">
         <span className="board-title">{boardTitle}</span>
         <span>{boardMeta}</span>
@@ -506,19 +513,24 @@ export function Board({
                       left: `${((c + 0.5) * 100) / cols}%`,
                       top: `${((rows - 1 - r + 0.5) * 100) / rows}%`,
                       '--fall': rows - r,
+                      '--drop-ms': `${dropDurationMs(rows - r)}ms`,
                     } as CSSProperties
                   }
                 >
                   {value !== 0 && (
                     <span
                       className={`stone p${value}${
-                        isLast && (!rotationFx || rotationFx.phase === 'drop')
+                        isLast && !suppressDrop && (!rotationFx || rotationFx.phase === 'drop')
                           ? ' dropping'
                           : ''
                       }${settleFall > 0 ? ' settling' : ''}`}
                       style={
                         settleFall > 0
-                          ? ({ '--fall': settleFall } as CSSProperties)
+                          ? ({
+                              '--fall': settleFall,
+                              '--settle-ms': `${settleDurationMs(settleFall)}ms`,
+                              '--settle-delay': `${settleDelayMs(c)}ms`,
+                            } as CSSProperties)
                           : undefined
                       }
                     />

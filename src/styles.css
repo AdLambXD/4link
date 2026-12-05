@@ -1230,7 +1230,10 @@ button {
   }
 
   .board.is-rotating,
-  .stone.settling {
+  .stone.settling,
+  .stone.dropping,
+  .board-frame.impact-a,
+  .board-frame.impact-b {
     animation-duration: 0.01s;
   }
 }
@@ -1352,13 +1355,17 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
+/* 下落：(from 顶部) → 匀速落到底 → 压扁 → 回弹。
+   时长由 JS 通过 --drop-ms 传入，和排期用同一个函数算，
+   保证旋转模式不会在棋子落到底之前就开始转。 */
 .stone.dropping {
-  animation: drop calc(130ms + var(--fall) * 22ms) cubic-bezier(0.33, 0.9, 0.4, 1) both;
+  animation: drop var(--drop-ms, 240ms) linear both;
 }
 
-/* 塌落阶段：从旋转后的位置继续往下落到新底部。 */
+/* 塌落阶段：从旋转后的位置继续往下落到新底部，逐列错开。 */
 .stone.settling {
-  animation: settle calc(120ms + var(--fall) * 26ms) cubic-bezier(0.33, 0.9, 0.4, 1) both;
+  animation: settle var(--settle-ms, 220ms) linear both;
+  animation-delay: var(--settle-delay, 0ms);
 }
 
 @keyframes settle {
@@ -1367,8 +1374,11 @@ button {
        这样起始位置正好接上旋转结束时棋子所在的那一格。 */
     transform: translateY(calc(var(--fall) * -113.64%));
   }
-  78% {
-    transform: translateY(0) scale(1.04, 0.94);
+  86% {
+    transform: translateY(0);
+  }
+  92% {
+    transform: translateY(0) scale(1.08, 0.9);
   }
   100% {
     transform: translateY(0) scale(1, 1);
@@ -1377,13 +1387,49 @@ button {
 
 @keyframes drop {
   0% {
-    transform: translateY(calc(var(--fall) * -112%));
+    transform: translateY(calc(var(--fall) * -113.64%));
   }
-  74% {
-    transform: translateY(0) scale(1.06, 0.92);
+  86% {
+    transform: translateY(0);
+  }
+  92% {
+    transform: translateY(0) scale(1.08, 0.9);
   }
   100% {
     transform: translateY(0) scale(1, 1);
+  }
+}
+
+/* 落地时整个棋盘轻微下沉一下；两套动画名轮流用，动画名变化才会重新播放。 */
+.board-frame.impact-a {
+  animation: board-impact-a 170ms ease-out;
+}
+
+.board-frame.impact-b {
+  animation: board-impact-b 170ms ease-out;
+}
+
+@keyframes board-impact-a {
+  0% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(2px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes board-impact-b {
+  0% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(2px);
+  }
+  100% {
+    transform: translateY(0);
   }
 }
 
