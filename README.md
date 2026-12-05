@@ -370,6 +370,15 @@ server/
 - [x] v1.0 正式版：棋盘格线扩到 6 种样式，Android APK 与 Windows EXE 打包，CI 同时发布网页、APK、EXE
 - [ ] 棋谱复盘
 
+## 更多文档
+
+- **[docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)** —— 完整规则、示例对局、盘面结构分析与 AI 设计
+- **[docs/CODE_STYLE.md](docs/CODE_STYLE.md)** —— 格式化与静态检查（Prettier + oxlint）、规则豁免与提交前检查
+- **[docs/SIGNING.md](docs/SIGNING.md)** —— Android 密钥库与 Windows SignPath 签名流程
+- **[docs/PROMOTION.md](docs/PROMOTION.md)** —— 推广文案、截图素材与发布计划
+- **[docs/PRIVACY.md](docs/PRIVACY.md)** —— 隐私政策（中英对照）
+- **[server/relay/README.md](server/relay/README.md)** —— 中继服务器的协议、部署与验证
+
 ## 参考
 
 - [Christophe Steininger · c4 solver](https://github.com/ChristopheSteininger/c4)

@@ -72,8 +72,11 @@ CI builds and publishes the web bundle, the Android APK and the Windows executab
 ## More documentation
 
 - [Game design and rules analysis](docs/GAME_DESIGN.md) (Chinese)
+- [Code style and static checks](docs/CODE_STYLE.md) (Chinese) — Prettier + oxlint, commands, rule exemptions
 - [Signing and release credentials](docs/SIGNING.md)
+- [Promotion kit](docs/PROMOTION.md) (Chinese)
 - [Privacy policy](docs/PRIVACY.md)
+- [Relay server](server/relay/README.md) (Chinese)
 
 ## License
 

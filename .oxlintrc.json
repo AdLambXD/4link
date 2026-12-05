@@ -20,7 +20,6 @@
     "public/**",
     "docs/**",
     ".github/**",
-    ".ecmwf-multi-agents/**",
     "dist/**",
     "node_modules/**",
     "*.md",
