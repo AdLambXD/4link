@@ -3,8 +3,7 @@ import type { Messages } from '../messages';
 /** हिन्दी */
 export const hi = {
   'app.title': '4Link · चार एक पंक्ति में',
-  'app.description':
-    '4Link: 6×6 गुरुत्व बोर्ड पर चार जोड़ें। गिराएँ, ढेर लगाएँ और जोड़ें।',
+  'app.description': '4Link: 6×6 गुरुत्व बोर्ड पर चार जोड़ें। गिराएँ, ढेर लगाएँ और जोड़ें।',
   'app.kicker': 'चार एक पंक्ति में · गुरुत्व बोर्ड · चार जोड़ें',
 
   'common.settings': 'सेटिंग्स',
@@ -73,29 +72,23 @@ export const hi = {
     'छह पाठों में गुरुत्व, क्षैतिज, लंबवत और तिरछी पंक्तियाँ, रोकना और जीत की प्राथमिकता सिखाई जाती है।',
   'menu.notes.tutorial3':
     'प्रगति इस डिवाइस पर सहेजी जाती है। आप मौजूदा पाठ कभी भी दोबारा शुरू कर सकते हैं।',
-  'menu.notes.puzzle1':
-    'हर पहेली एक अधूरी स्थिति है। चालों की सीमा में लक्ष्य संख्या जोड़कर जीतें।',
+  'menu.notes.puzzle1': 'हर पहेली एक अधूरी स्थिति है। चालों की सीमा में लक्ष्य संख्या जोड़कर जीतें।',
   'menu.notes.puzzle2':
     'आप हमेशा पहले चलते हैं और AI बचाव करता है। वह हार को जितना हो सके टालता है।',
-  'menu.notes.puzzle3':
-    'सिर्फ़ आपकी चालें गिनी जाती हैं। कोई ज़बरदस्त जीत हो तो संकेत उसे दिखाते हैं।',
-  'menu.notes.puzzle4':
-    'हल हुई पहेलियाँ और सर्वश्रेष्ठ स्कोर इस डिवाइस पर सहेजे जाते हैं।',
+  'menu.notes.puzzle3': 'सिर्फ़ आपकी चालें गिनी जाती हैं। कोई ज़बरदस्त जीत हो तो संकेत उसे दिखाते हैं।',
+  'menu.notes.puzzle4': 'हल हुई पहेलियाँ और सर्वश्रेष्ठ स्कोर इस डिवाइस पर सहेजे जाते हैं।',
   'menu.notes.play1':
     'वर्गाकार बोर्ड पर बारी-बारी से कॉलम चुनें। गोटी सबसे नीचे के खाली स्थान तक गिरती है।',
   'menu.notes.play2':
     '2–6 खिलाड़ी एक डिवाइस साझा करते हैं। 3 या अधिक खिलाड़ियों के साथ AI और संकेत उपलब्ध नहीं हैं।',
-  'menu.notes.play3':
-    '6×6 और 8×8 पर 4 जोड़ें; 12×12 और 16×16 पर 5 जोड़ें।',
-  'menu.notes.play4':
-    'पहले बीच के कॉलम लें। तिरछी पंक्तियाँ और दोहरी धमकियाँ सबसे ज़्यादा छूटती हैं।',
+  'menu.notes.play3': '6×6 और 8×8 पर 4 जोड़ें; 12×12 और 16×16 पर 5 जोड़ें।',
+  'menu.notes.play4': 'पहले बीच के कॉलम लें। तिरछी पंक्तियाँ और दोहरी धमकियाँ सबसे ज़्यादा छूटती हैं।',
   'menu.notes.appearance':
     'सेटिंग्स में थीम, गोटियों के रंग और चित्र बदलें। चुनाव इस डिवाइस पर सहेजे जाते हैं।',
   'menu.colophon': 'की 1–0 गिराएँ · ESC पूर्ववत · R पुनः आरंभ',
 
   'settings.title': 'सेटिंग्स',
-  'settings.subtitle':
-    'थीम, बोर्ड और गोटियों का रूप। बदलाव तुरंत लागू होते हैं।',
+  'settings.subtitle': 'थीम, बोर्ड और गोटियों का रूप। बदलाव तुरंत लागू होते हैं।',
   'settings.languageHeading': 'भाषा',
   'settings.languageNote': 'इंटरफ़ेस / भाषा',
   'settings.languageHint':
@@ -119,8 +112,7 @@ export const hi = {
   'settings.resetPieces': 'सब थीम पर लौटाएँ',
   'settings.boardHeading': 'बोर्ड',
   'settings.boardNote': 'ग्रिड / पृष्ठभूमि',
-  'settings.boardHint':
-    'ग्रिड शैली सिर्फ़ चित्रण बदलती है, कटान बिंदु या चालें नहीं।',
+  'settings.boardHint': 'ग्रिड शैली सिर्फ़ चित्रण बदलती है, कटान बिंदु या चालें नहीं।',
   'settings.boardStyleAria': 'बोर्ड ग्रिड की शैली',
   'settings.boardStyle.clean': 'साफ़',
   'settings.boardStyle.handdrawn': 'हाथ से बनी',
@@ -137,13 +129,11 @@ export const hi = {
   'settings.uploadBackground': 'पृष्ठभूमि अपलोड करें',
   'settings.changeBackground': 'पृष्ठभूमि बदलें',
   'settings.veil': 'पृष्ठभूमि पर परदा',
-  'settings.boardSupport':
-    'PNG / JPG / WebP, 12 MB तक। इस डिवाइस पर सहेजा जाता है।',
+  'settings.boardSupport': 'PNG / JPG / WebP, 12 MB तक। इस डिवाइस पर सहेजा जाता है।',
   'settings.resetBoard': 'बोर्ड रीसेट करें',
   'settings.saved': 'रूप इस डिवाइस पर सहेजा गया है',
   'settings.done': 'हो गया',
-  'settings.errorFallback':
-    'चित्र प्रोसेस नहीं हो सका। कृपया फिर से कोशिश करें।',
+  'settings.errorFallback': 'चित्र प्रोसेस नहीं हो सका। कृपया फिर से कोशिश करें।',
 
   'game.backAria': 'मेन्यू पर लौटें',
   'game.settingsAria': 'सेटिंग्स खोलें',
@@ -178,8 +168,7 @@ export const hi = {
   'game.usedMoves': 'इस्तेमाल {used} / {limit}',
   'game.draws': 'बराबरी {count}',
   'game.tutorialWrongColumn': 'इस बार कॉलम {col} आज़माएँ।',
-  'game.puzzleNoWin':
-    'चाल सीमा में कोई ज़बरदस्त जीत नहीं। रीसेट करें या R दबाएँ।',
+  'game.puzzleNoWin': 'चाल सीमा में कोई ज़बरदस्त जीत नहीं। रीसेट करें या R दबाएँ।',
 
   'board.defaultTitle': 'चार एक पंक्ति में',
   'board.defaultMeta': '{cols} × {rows} · {win} जोड़ें',
@@ -237,8 +226,7 @@ export const hi = {
   'tutorial.allComplete': 'सब पूरा',
   'tutorial.complete': 'ट्यूटोरियल पूरा',
   'tutorial.nextLesson': 'अगला पाठ: {title}',
-  'tutorial.mastered':
-    'आपने गोटी गिराना, जोड़ना, रोकना और जीत की प्राथमिकता सीख ली है।',
+  'tutorial.mastered': 'आपने गोटी गिराना, जोड़ना, रोकना और जीत की प्राथमिकता सीख ली है।',
   'tutorial.next': 'अगला पाठ',
   'tutorial.practice': 'फिर अभ्यास करें',
   'tutorial.menu': 'मेन्यू पर लौटें',
@@ -267,10 +255,8 @@ export const hi = {
   'errors.image.unreadable': 'यह चित्र पढ़ा नहीं जा सका',
   'errors.image.invalidSize': 'चित्र का आकार मान्य नहीं है',
   'errors.image.unsupported': 'यह ब्राउज़र चित्र प्रोसेस नहीं कर सकता',
-  'errors.image.tooComplex':
-    'चित्र बहुत जटिल है। कोई सरल चित्र आज़माएँ।',
-  'errors.image.failed':
-    'चित्र प्रोसेस नहीं हो सका। कृपया फिर से कोशिश करें।',
+  'errors.image.tooComplex': 'चित्र बहुत जटिल है। कोई सरल चित्र आज़माएँ।',
+  'errors.image.failed': 'चित्र प्रोसेस नहीं हो सका। कृपया फिर से कोशिश करें।',
 
   /* ---------- Rotation ---------- */
   'menu.mode.rotation': 'घूर्णन',
@@ -320,10 +306,8 @@ export const hi = {
     'जो रूम बनाता है वह होस्ट होता है और पहले चलता है; प्रतिद्वंद्वी उसी कोड से जुड़ता है।',
   'menu.notes.online2':
     'चालें डिफ़ॉल्ट रूप से डिवाइस-से-डिवाइस जाती हैं; अगर सिमेट्रिक NAT या कॉर्पोरेट नेटवर्क रोकें, तो रूम को WebSocket रिले पर बदलें।',
-  'menu.notes.online3':
-    'ऑनलाइन 1v1 है; होस्ट द्वारा चुना बोर्ड आकार इस खेल को तय करता है।',
-  'menu.notes.online4':
-    'अगर कोई कट जाए, रूम खुला रहता है — उसी कोड से फिर जुड़कर खेल जारी रखें।',
+  'menu.notes.online3': 'ऑनलाइन 1v1 है; होस्ट द्वारा चुना बोर्ड आकार इस खेल को तय करता है।',
+  'menu.notes.online4': 'अगर कोई कट जाए, रूम खुला रहता है — उसी कोड से फिर जुड़कर खेल जारी रखें।',
 
   'online.host': 'रूम बनाएँ',
   'online.hostNote': 'होस्ट · आप पहले चलते हैं',
@@ -342,18 +326,15 @@ export const hi = {
   'online.cancel': 'रद्द करें',
   'online.waitingHost': 'रूम बना, प्रतिद्वंद्वी का इंतज़ार…',
   'online.waitingGuest': 'होस्ट से जुड़ रहे हैं, बोर्ड का इंतज़ार…',
-  'online.note.waitingHost':
-    'रूम कोड या लिंक प्रतिद्वंद्वी को भेजें; वह जुड़ते ही खेल शुरू होगा।',
+  'online.note.waitingHost': 'रूम कोड या लिंक प्रतिद्वंद्वी को भेजें; वह जुड़ते ही खेल शुरू होगा।',
   'online.note.waitingGuest':
     'देखें कि प्रतिद्वंद्वी ने ठीक यही कोड बनाया है; जुड़ते ही आप खेल में आ जाएँगे।',
   'online.leave': 'रूम छोड़ें',
   'online.syncing': 'जुड़ गए, बोर्ड सिंक हो रहा है…',
-  'online.note.syncing':
-    'होस्ट से बोर्ड आते ही खेल खुलेगा। कुछ न हो तो फिर से सिंक करें।',
+  'online.note.syncing': 'होस्ट से बोर्ड आते ही खेल खुलेगा। कुछ न हो तो फिर से सिंक करें।',
   'online.resync': 'फिर सिंक करें',
   'online.left': 'प्रतिद्वंद्वी चला गया',
-  'online.note.left':
-    'रूम अभी खुला है — प्रतिद्वंद्वी उसी कोड से लौटकर खेल जारी रख सकता है।',
+  'online.note.left': 'रूम अभी खुला है — प्रतिद्वंद्वी उसी कोड से लौटकर खेल जारी रख सकता है।',
   'online.playing': 'खेल चल रहा है',
   'online.back': 'वापस',
   'online.errorFallback': 'कुछ गड़बड़ हुई। कृपया फिर कोशिश करें।',
@@ -369,37 +350,28 @@ export const hi = {
     'चालें रिले सर्वर से होकर जाती हैं, इसलिए लगभग हर नेटवर्क काम करता है। देरी थोड़ी बढ़ती है; रिले अंदरूनी या आपका अपना हो सकता है।',
   'online.relayUrl': 'रिले URL',
   'online.relayUrlPlaceholder': 'wss://relay.example.com/ws',
-  'online.relayUrlHint':
-    'ws:// या wss:// पता इस्तेमाल करें। अंदरूनी रिले के लिए खाली छोड़ें।',
+  'online.relayUrlHint': 'ws:// या wss:// पता इस्तेमाल करें। अंदरूनी रिले के लिए खाली छोड़ें।',
   'online.usingDirect': 'कनेक्शन: सीधा (P2P)',
   'online.usingRelay': 'कनेक्शन: रिले {host}',
 
   'online.notice.syncing': 'जुड़ गए, बोर्ड सिंक हो रहा है…',
-  'online.notice.peerLeft':
-    'आपका प्रतिद्वंद्वी रूम छोड़ गया। उसके लौटने का इंतज़ार…',
+  'online.notice.peerLeft': 'आपका प्रतिद्वंद्वी रूम छोड़ गया। उसके लौटने का इंतज़ार…',
   'online.notice.peerLeftWaiting':
     'प्रतिद्वंद्वी चला गया, लेकिन रूम खुला है: उसी कोड से फिर जुड़कर खेल जारी रखें।',
   'online.notice.probe':
     'नया कनेक्शन आया है; देख रहे हैं कि मौजूदा प्रतिद्वंद्वी अभी ऑनलाइन है या नहीं…',
-  'online.notice.kickedFull':
-    'रूम भर गया — अतिरिक्त खिलाड़ी को जाने के लिए कहा गया।',
+  'online.notice.kickedFull': 'रूम भर गया — अतिरिक्त खिलाड़ी को जाने के लिए कहा गया।',
   'online.notice.syncTimeout':
     'होस्ट से बोर्ड अभी नहीं आया। फिर सिंक करें, या रूम छोड़कर उसी कोड से फिर जुड़ें।',
   'online.notice.resyncing': 'बोर्ड फिर सिंक हो रहा है…',
-  'online.notice.reconnecting':
-    'कनेक्शन टूटा — रिले से फिर जुड़ रहे हैं…',
+  'online.notice.reconnecting': 'कनेक्शन टूटा — रिले से फिर जुड़ रहे हैं…',
 
   'online.error.roomFull': 'रूम भरा है: यह 1v1 खेल पहले ही शुरू हो चुका है।',
-  'online.error.invalidCode':
-    'रूम कोड 5 अक्षर या अंक होते हैं, जैसे 4K7QP।',
-  'online.error.connect':
-    'रूम में नहीं जुड़ सके। अपना नेटवर्क जाँचें और फिर कोशिश करें।',
-  'online.error.signal':
-    'सिग्नलिंग विफल ({detail})। नेटवर्क जाँचें और फिर कोशिश करें।',
-  'online.error.relay':
-    'रिले तक नहीं पहुँचे ({detail})। पता जाँचें या सीधे कनेक्शन पर बदलें।',
-  'online.error.relayUrl':
-    'रिले पता ws:// या wss:// से शुरू होना चाहिए।',
+  'online.error.invalidCode': 'रूम कोड 5 अक्षर या अंक होते हैं, जैसे 4K7QP।',
+  'online.error.connect': 'रूम में नहीं जुड़ सके। अपना नेटवर्क जाँचें और फिर कोशिश करें।',
+  'online.error.signal': 'सिग्नलिंग विफल ({detail})। नेटवर्क जाँचें और फिर कोशिश करें।',
+  'online.error.relay': 'रिले तक नहीं पहुँचे ({detail})। पता जाँचें या सीधे कनेक्शन पर बदलें।',
+  'online.error.relayUrl': 'रिले पता ws:// या wss:// से शुरू होना चाहिए।',
 
   'game.mode.online': 'ऑनलाइन · {code} · {cols}×{rows}',
   'game.turn.opponentTurn': 'प्रतिद्वंद्वी की बारी',
@@ -443,10 +415,8 @@ export const hi = {
     'बोर्ड भरने पर वह एक पंक्ति ऊपर स्क्रॉल होता है और ऊपर की पंक्ति निकल जाती है; खेल जारी रहता है।',
   'menu.notes.endless3':
     'जब AI चार जोड़ देता है तो दौर खत्म होता है। आपका स्कोर आपकी चालों की संख्या है; सर्वश्रेष्ठ इस डिवाइस पर सहेजा जाता है।',
-  'menu.notes.endless4':
-    'अंतहीन मोड कठिन पर तय है और केवल 6×6 और 8×8 देता है।',
-  'menu.colophonEndless':
-    'की 1–0 गिराएँ · R पुनः आरंभ · अंतहीन में पूर्ववत नहीं',
+  'menu.notes.endless4': 'अंतहीन मोड कठिन पर तय है और केवल 6×6 और 8×8 देता है।',
+  'menu.colophonEndless': 'की 1–0 गिराएँ · R पुनः आरंभ · अंतहीन में पूर्ववत नहीं',
 
   'game.mode.endless': 'अंतहीन · {cols}×{rows}',
   'game.turn.defend': 'आपकी बारी · बचाव करें',
@@ -457,17 +427,14 @@ export const hi = {
     other: '{count} चालें टिके',
   },
   'game.aria.endlessProgress': 'अंतहीन प्रगति',
-  'game.endlessNotice.ignoredWin':
-    'यहाँ चार जीत नहीं देते — AI को रोकते रहें।',
-  'game.endlessNotice.scrolled':
-    'बोर्ड एक पंक्ति ऊपर स्क्रॉल हुआ। जारी रखें।',
+  'game.endlessNotice.ignoredWin': 'यहाँ चार जीत नहीं देते — AI को रोकते रहें।',
+  'game.endlessNotice.scrolled': 'बोर्ड एक पंक्ति ऊपर स्क्रॉल हुआ। जारी रखें।',
   'game.endlessNotice.winAndScroll':
     'यहाँ चार जीत नहीं देते — बोर्ड एक पंक्ति ऊपर स्क्रॉल हुआ। जारी रखें।',
 
   'board.endlessTitle': 'अंतहीन बचाव',
   'board.endlessMeta': '{cols} × {rows} · AI को रोकें',
-  'board.endlessFooter':
-    'अंतहीन · आपके चार जीत नहीं देते · जितना हो सके टिकें',
+  'board.endlessFooter': 'अंतहीन · आपके चार जीत नहीं देते · जितना हो सके टिकें',
 
   'endless.head': 'अंतहीन · {size}×{size}',
   'endless.aiWins': 'AI ने चार जोड़े',

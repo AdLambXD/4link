@@ -1,0 +1,21 @@
+# 只格式化 src 和根目录几个配置文件，其余全部忽略（用户把范围限定在 src + 配置）。
+/android/
+/build/
+/electron/
+/server/
+/scripts/
+/public/
+/docs/
+/.github/
+/.ecmwf-multi-agents/
+/dist/
+/node_modules/
+/release/
+/coverage/
+
+package-lock.json
+*.md
+start-*.sh
+start-*.bat
+.gitattributes
+.gitignore

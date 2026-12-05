@@ -1,5 +1,11 @@
 export { I18nProvider, useI18n, LANGUAGE_STORAGE_KEY } from './I18nProvider';
-export { detectLocale, interpolate, resolveLocale, translate, translatePlural } from './core';
+export {
+  detectLocale,
+  interpolate,
+  resolveLocale,
+  translate,
+  translatePlural,
+} from './core';
 export { LANGUAGES, type LanguageMeta } from './languages';
 export {
   DICTIONARIES,

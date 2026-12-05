@@ -10,15 +10,33 @@ export interface Stats {
 const STORAGE_KEY = '4link.stats.v1';
 const EMPTY: Stats = { p1: 0, p2: 0, draws: 0 };
 
-function load(): Stats {
+/** 统计读数只接受 JSON 数字：字符串/布尔/缺失一律按 0，负数归零，小数截断。 */
+function toCount(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? Math.max(0, Math.trunc(value))
+    : 0;
+}
+
+/**
+ * 读取统计。storage 可注入，默认用 localStorage（不可用时返回全零）。
+ */
+export function loadStats(
+  storage: { getItem(key: string): string | null } | undefined = typeof localStorage ===
+  'undefined'
+    ? undefined
+    : localStorage,
+): Stats {
+  if (!storage) return EMPTY;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = storage.getItem(STORAGE_KEY);
     if (!raw) return EMPTY;
-    const parsed = JSON.parse(raw) as Partial<Stats>;
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== 'object' || parsed === null) return EMPTY;
+    const record = parsed as Record<string, unknown>;
     return {
-      p1: Number(parsed.p1) || 0,
-      p2: Number(parsed.p2) || 0,
-      draws: Number(parsed.draws) || 0,
+      p1: toCount(record.p1),
+      p2: toCount(record.p2),
+      draws: toCount(record.draws),
     };
   } catch {
     return EMPTY;
@@ -26,7 +44,7 @@ function load(): Stats {
 }
 
 export function useStats() {
-  const [stats, setStats] = useState<Stats>(load);
+  const [stats, setStats] = useState<Stats>(() => loadStats());
 
   useEffect(() => {
     try {

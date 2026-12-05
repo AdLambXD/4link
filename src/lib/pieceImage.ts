@@ -82,30 +82,18 @@ async function fileToSquareDataUrl(
     const context = canvas.getContext('2d');
     if (!context) throw new ImageError('unsupported');
 
-    const scale = Math.max(
-      size / image.naturalWidth,
-      size / image.naturalHeight,
-    );
+    const scale = Math.max(size / image.naturalWidth, size / image.naturalHeight);
     const width = image.naturalWidth * scale;
     const height = image.naturalHeight * scale;
 
     context.imageSmoothingEnabled = true;
     context.imageSmoothingQuality = 'high';
     context.clearRect(0, 0, size, size);
-    context.drawImage(
-      image,
-      (size - width) / 2,
-      (size - height) / 2,
-      width,
-      height,
-    );
+    context.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
 
     for (const quality of options.qualities) {
       const dataUrl = canvas.toDataURL('image/webp', quality);
-      if (
-        dataUrl.startsWith('data:image/webp') &&
-        dataUrl.length <= options.maxLength
-      ) {
+      if (dataUrl.startsWith('data:image/webp') && dataUrl.length <= options.maxLength) {
         return dataUrl;
       }
     }

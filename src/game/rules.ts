@@ -109,7 +109,9 @@ export function normalizeConfig(config: GameConfig): GameConfig {
 }
 
 export function sameConfig(a: GameConfig, b: GameConfig): boolean {
-  return a.cols === b.cols && a.rows === b.rows && a.win === b.win && a.players === b.players;
+  return (
+    a.cols === b.cols && a.rows === b.rows && a.win === b.win && a.players === b.players
+  );
 }
 
 export function idx(row: number, col: number, cols = COLS): number {
@@ -202,7 +204,13 @@ export function lineAt(
     for (const sign of [-1, 1] as const) {
       let r = row + dr * sign;
       let c = col + dc * sign;
-      while (r >= 0 && r < rows && c >= 0 && c < cols && board[idx(r, c, cols)] === player) {
+      while (
+        r >= 0 &&
+        r < rows &&
+        c >= 0 &&
+        c < cols &&
+        board[idx(r, c, cols)] === player
+      ) {
         cells.push(idx(r, c, cols));
         r += dr * sign;
         c += dc * sign;
@@ -289,10 +297,7 @@ export function sessionReducer(state: Session, action: SessionAction): Session {
       return { current: state.past[cut], past: state.past.slice(0, cut) };
     }
     case 'reset':
-      return createSession(
-        action.turn ?? 1,
-        action.config ?? state.current.config,
-      );
+      return createSession(action.turn ?? 1, action.config ?? state.current.config);
     case 'load':
       return { current: action.state, past: [] };
     case 'advance': {

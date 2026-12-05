@@ -40,9 +40,8 @@ const METHOD_STORAGE_KEY = '4link.net.method.v1';
 const RELAY_STORAGE_KEY = '4link.net.relay.v1';
 
 /** 站点构建时内置的默认中继地址（VITE_RELAY_URL）；留空表示没有默认值。 */
-export const DEFAULT_RELAY_URL = normalizeRelayUrl(
-  import.meta.env.VITE_RELAY_URL ?? '',
-) ?? '';
+export const DEFAULT_RELAY_URL =
+  normalizeRelayUrl(import.meta.env.VITE_RELAY_URL ?? '') ?? '';
 
 export type OnlinePhase =
   | 'idle'
@@ -569,8 +568,8 @@ export function useOnlineGame({
       if (roleRef.current || transportRef.current) return;
 
       const useRelay = methodRef.current === 'relay';
-      const relayUrl = useRelay ? normalizeRelayUrl(relayUrlRef.current) : null;
-      if (useRelay && !relayUrl) {
+      const relayEndpoint = useRelay ? normalizeRelayUrl(relayUrlRef.current) : null;
+      if (useRelay && !relayEndpoint) {
         patch({ phase: 'error', error: 'relayUrl', errorDetail: null });
         return;
       }
@@ -589,15 +588,15 @@ export function useOnlineGame({
         phase: 'connecting',
         code,
         seat: role === 'host' ? 1 : 2,
-        link: roomLink(window.location.href, code, { relayUrl }),
+        link: roomLink(window.location.href, code, { relayUrl: relayEndpoint }),
       });
 
       try {
         const transport = await connect(
           {
             code,
-            strategy: resolveStrategy(relayUrl ? 'relay' : strategy),
-            relayUrl: relayUrl ?? undefined,
+            strategy: resolveStrategy(relayEndpoint ? 'relay' : strategy),
+            relayUrl: relayEndpoint ?? undefined,
           },
           {
             onPeerJoin: handlePeerJoin,
@@ -608,7 +607,7 @@ export function useOnlineGame({
               setSnapshot((prev) => ({
                 ...prev,
                 phase: 'error',
-                error: relayUrl ? 'relay' : 'signal',
+                error: relayEndpoint ? 'relay' : 'signal',
                 errorDetail: detail,
               }));
             },
@@ -634,7 +633,7 @@ export function useOnlineGame({
         setSnapshot({
           ...IDLE,
           phase: 'error',
-          error: full ? 'roomFull' : relayUrl ? 'relay' : 'connect',
+          error: full ? 'roomFull' : relayEndpoint ? 'relay' : 'connect',
           errorDetail: error instanceof Error ? error.message : null,
           code,
           seat: role === 'host' ? 1 : 2,

@@ -50,6 +50,7 @@ import { useStats } from './hooks/useStats';
 import { useTutorialProgress } from './hooks/useTutorialProgress';
 import { useI18n, type StringKey } from './i18n';
 import { playDrop, playWin } from './lib/sound';
+import { isEditableTarget, resolveShortcut } from './lib/shortcuts';
 import { ONLINE_ERROR_KEYS, ONLINE_NOTICE_KEYS } from './net/labels';
 
 type Screen = 'menu' | 'game';
@@ -139,23 +140,32 @@ export default function App() {
   // 落地事件可能重叠（例如 AI 很快接上一手），所以每个落子各排各的，
   // 不互相取消；卸载时统一清理。
   const landingTimers = useRef<number[]>([]);
+  /** 音效开关的最新值：让 scheduleLanding 的回调身份保持稳定。 */
+  const soundOnRef = useRef(soundOn);
+  soundOnRef.current = soundOn;
 
   /** 棋子落地的瞬间：播放下沉动画与落子音效，调用方传入落地所需的时间。 */
   const scheduleLanding = useCallback(
     (delayMs: number, player: number | null) => {
-      const id = window.setTimeout(() => {
-        landingTimers.current = landingTimers.current.filter((t) => t !== id);
-        setImpactSeq((seq) => seq + 1);
-        if (player !== null && player >= 1 && player <= 6) playDrop(player, soundOn);
-      }, Math.max(0, delayMs));
+      const id = window.setTimeout(
+        () => {
+          landingTimers.current = landingTimers.current.filter((timer) => timer !== id);
+          setImpactSeq((seq) => seq + 1);
+          if (player !== null && player >= 1 && player <= 6) {
+            playDrop(player, soundOnRef.current);
+          }
+        },
+        Math.max(0, delayMs),
+      );
       landingTimers.current.push(id);
     },
-    [soundOn],
+    // 只读 soundOnRef：身份稳定，切换音效不会重跑落地副作用。
+    [],
   );
 
   useEffect(
     () => () => {
-      landingTimers.current.forEach((t) => window.clearTimeout(t));
+      landingTimers.current.forEach((timer) => window.clearTimeout(timer));
       landingTimers.current = [];
     },
     [],
@@ -195,15 +205,15 @@ export default function App() {
 
   const state = session.current;
   const game = state.config;
-  const puzzle = match.mode === 'puzzle' ? getPuzzle(match.puzzleId) ?? PUZZLES[0] : null;
+  const puzzle =
+    match.mode === 'puzzle' ? (getPuzzle(match.puzzleId) ?? PUZZLES[0]) : null;
   const tutorial =
-    match.mode === 'tutorial' ? getTutorial(match.tutorialId) ?? TUTORIALS[0] : null;
+    match.mode === 'tutorial' ? (getTutorial(match.tutorialId) ?? TUTORIALS[0]) : null;
   const tutorialComplete = tutorial
     ? isTutorialComplete(tutorial, state, tutorialStep)
     : false;
   // 无尽模式固定 AI 先手，玩家永远执防守方。
-  const human: DuoPlayer =
-    match.mode === 'endless' ? 2 : match.humanFirst ? 1 : 2;
+  const human: DuoPlayer = match.mode === 'endless' ? 2 : match.humanFirst ? 1 : 2;
   const rotationLocal = match.mode === 'rotation' && match.opponent === 'local';
   const aiPlayer: DuoPlayer | null =
     match.mode === 'pve' ||
@@ -291,6 +301,7 @@ export default function App() {
         ? null
         : rotationFx.dropped.board[rotationFx.dropped.last];
     scheduleLanding(ROTATE_MS + settleMs, player);
+    // scheduleLanding 身份稳定（只读 ref），切换音效不会重跑本副作用。
   }, [rotationFx, scheduleLanding]);
 
   /* ---------- 联机 ---------- */
@@ -338,6 +349,12 @@ export default function App() {
   }, []);
 
   const online = useOnlineGame({ size: match.size, onState: handleOnlineState });
+  // 供 useCallback 使用：取稳定的具体字段，避免把整个 online 对象放进依赖数组
+  const {
+    seat: onlineSeat,
+    play: onlinePlay,
+    requestRematch: onlineRequestRematch,
+  } = online;
 
   /* ---------- 结算 ---------- */
   useEffect(() => {
@@ -399,8 +416,7 @@ export default function App() {
   }, [
     screen,
     match.mode,
-    state.status,
-    state.winner,
+    state,
     aiPlayer,
     endlessMoves,
     endlessScrolls,
@@ -412,21 +428,19 @@ export default function App() {
 
   /* ---------- 教程完成 ---------- */
   useEffect(() => {
-    if (screen !== 'game' || match.mode !== 'tutorial' || !tutorial || !tutorialComplete) {
+    if (
+      screen !== 'game' ||
+      match.mode !== 'tutorial' ||
+      !tutorial ||
+      !tutorialComplete
+    ) {
       return;
     }
     if (recordedRef.current) return;
     recordedRef.current = true;
     recordTutorialSolve(tutorial.id);
     playWin(soundOn);
-  }, [
-    screen,
-    match.mode,
-    tutorial,
-    tutorialComplete,
-    recordTutorialSolve,
-    soundOn,
-  ]);
+  }, [screen, match.mode, tutorial, tutorialComplete, recordTutorialSolve, soundOn]);
 
   /* ---------- 结算面板延迟出现，先让玩家看清连成的那条线 ---------- */
   useEffect(() => {
@@ -450,14 +464,7 @@ export default function App() {
     const delay = match.mode === 'rotation' ? rotationWait : 900;
     const timer = window.setTimeout(() => setResultVisible(true), delay);
     return () => window.clearTimeout(timer);
-  }, [
-    screen,
-    state.status,
-    state.count,
-    puzzleExhausted,
-    tutorialComplete,
-    match.mode,
-  ]);
+  }, [screen, state.status, state.count, puzzleExhausted, tutorialComplete, match.mode]);
 
   /* ---------- 落子音效：等棋子真正落到底再响 ---------- */
   useEffect(() => {
@@ -474,14 +481,11 @@ export default function App() {
     if (state.count > prevCountRef.current && state.last !== null) {
       const player = state.board[state.last];
       if (player >= 1 && player <= 6) {
-        scheduleLanding(
-          dropDurationMs(fallCells(state, state.last)),
-          player,
-        );
+        scheduleLanding(dropDurationMs(fallCells(state, state.last)), player);
       }
     }
     prevCountRef.current = state.count;
-  }, [screen, state, soundOn, match.mode, rotationFx, scheduleLanding]);
+  }, [screen, state, match.mode, rotationFx, scheduleLanding]);
 
   /* ---------- 常规 AI 行动 ---------- */
   useEffect(() => {
@@ -508,11 +512,7 @@ export default function App() {
         aiPlayer,
         endless ? 'hard' : match.difficulty,
         game,
-        rotation
-          ? { rotation: true }
-          : endless
-            ? { ignoreWinFor: human }
-            : undefined,
+        rotation ? { rotation: true } : endless ? { ignoreWinFor: human } : undefined,
       )
         .then((result) => {
           if (cancelled || result.col < 0) return;
@@ -606,14 +606,7 @@ export default function App() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [
-    screen,
-    match.mode,
-    puzzle,
-    puzzleExhausted,
-    state,
-    session.past.length,
-  ]);
+  }, [screen, match.mode, puzzle, puzzleExhausted, state, session.past.length]);
 
   /* ---------- 教程对手应手 ---------- */
   useEffect(() => {
@@ -650,15 +643,15 @@ export default function App() {
   const startMatch = useCallback((next: MatchConfig) => {
     // 联机对局由 useOnlineGame 的 onState 驱动，不走本地开局流程。
     if (next.mode === 'online') return;
-    const nextPuzzle =
-      next.mode === 'puzzle' ? getPuzzle(next.puzzleId) ?? PUZZLES[0] : null;
-    const nextTutorial =
-      next.mode === 'tutorial' ? getTutorial(next.tutorialId) ?? TUTORIALS[0] : null;
+    const pickedPuzzle =
+      next.mode === 'puzzle' ? (getPuzzle(next.puzzleId) ?? PUZZLES[0]) : null;
+    const pickedTutorial =
+      next.mode === 'tutorial' ? (getTutorial(next.tutorialId) ?? TUTORIALS[0]) : null;
     const nextPlayers = next.mode === 'pvp' ? next.players : 2;
-    const nextSize = nextPuzzle
-      ? nextPuzzle.size
-      : nextTutorial
-        ? nextTutorial.size
+    const nextSize = pickedPuzzle
+      ? pickedPuzzle.size
+      : pickedTutorial
+        ? pickedTutorial.size
         : next.mode === 'endless' && next.size !== 6 && next.size !== 8
           ? 6
           : next.mode === 'rotation' && next.size !== 6 && next.size !== 8
@@ -671,17 +664,17 @@ export default function App() {
       difficulty: next.mode === 'endless' ? 'hard' : next.difficulty,
       players: nextPlayers,
       size: nextSize,
-      puzzleId: nextPuzzle?.id ?? null,
-      tutorialId: nextTutorial?.id ?? null,
+      puzzleId: pickedPuzzle?.id ?? null,
+      tutorialId: pickedTutorial?.id ?? null,
     });
     setSeries(emptySeries(nextPlayers));
 
-    if (nextPuzzle) {
-      const loaded = createPuzzleState(nextPuzzle);
+    if (pickedPuzzle) {
+      const loaded = createPuzzleState(pickedPuzzle);
       dispatch({ type: 'load', state: loaded });
       prevCountRef.current = loaded.count;
-    } else if (nextTutorial) {
-      const loaded = createTutorialState(nextTutorial);
+    } else if (pickedTutorial) {
+      const loaded = createTutorialState(pickedTutorial);
       dispatch({ type: 'load', state: loaded });
       prevCountRef.current = loaded.count;
     } else {
@@ -718,8 +711,8 @@ export default function App() {
       if (match.mode === 'puzzle' && state.turn !== 1) return;
 
       if (match.mode === 'online') {
-        if (state.turn !== online.seat) return;
-        online.play(col);
+        if (state.turn !== onlineSeat) return;
+        onlinePlay(col);
         return;
       }
 
@@ -794,12 +787,12 @@ export default function App() {
       tutorialStep,
       tutorialComplete,
       tutorialReply,
-      online.seat,
-      online.play,
+      onlineSeat,
+      onlinePlay,
       human,
       showEndlessNotice,
       showRotationNotice,
-      soundOn,
+      scheduleLanding,
       rotationFx,
     ],
   );
@@ -823,18 +816,11 @@ export default function App() {
       setRotationTurns((count) => Math.max(0, count - steps));
     }
     dispatch({ type: 'undo', steps });
-  }, [
-    thinking,
-    state.status,
-    match.mode,
-    puzzleExhausted,
-    rotationLocal,
-    rotationFx,
-  ]);
+  }, [thinking, state.status, match.mode, puzzleExhausted, rotationLocal, rotationFx]);
 
   const restart = useCallback(() => {
     if (match.mode === 'online') {
-      online.requestRematch();
+      onlineRequestRematch();
       return;
     }
     if (tutorial) {
@@ -867,13 +853,10 @@ export default function App() {
     setRotationTurns(0);
     setRotationNotice(null);
     setRotationFx(null);
-  }, [match.mode, online.requestRematch, puzzle, tutorial]);
+  }, [match.mode, onlineRequestRematch, puzzle, tutorial]);
 
   const swap = useCallback(() => {
-    if (
-      match.mode !== 'pve' &&
-      !(match.mode === 'rotation' && match.opponent === 'ai')
-    ) {
+    if (match.mode !== 'pve' && !(match.mode === 'rotation' && match.opponent === 'ai')) {
       return;
     }
     setMatch((prev) => ({ ...prev, humanFirst: !prev.humanFirst }));
@@ -960,23 +943,39 @@ export default function App() {
     if (screen !== 'game' || settingsOpen) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
-      if (event.key >= '0' && event.key <= '9') {
-        const col = event.key === '0' ? 9 : Number(event.key) - 1;
-        if (col < game.cols) {
-          event.preventDefault();
-          play(col);
-        }
-      } else if (event.key === 'Escape') {
-        event.preventDefault();
-        undo();
-      } else if (event.key.toLowerCase() === 'r') {
-        event.preventDefault();
-        restart();
+      if (
+        isEditableTarget(
+          event.target as { tagName?: string; isContentEditable?: boolean } | null,
+        )
+      ) {
+        return;
       }
+      const action = resolveShortcut({
+        key: event.key,
+        cols: game.cols,
+        mode: match.mode,
+        status: state.status,
+        resultVisible,
+      });
+      if (action === null) return;
+      event.preventDefault();
+      if (action.type === 'play') play(action.col);
+      else if (action.type === 'undo') undo();
+      else restart();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [screen, settingsOpen, play, undo, restart, game.cols]);
+  }, [
+    screen,
+    settingsOpen,
+    play,
+    undo,
+    restart,
+    game.cols,
+    match.mode,
+    state.status,
+    resultVisible,
+  ]);
 
   /* ---------- 渲染 ---------- */
   const settingsOverlay = settingsOpen ? (
@@ -1043,9 +1042,7 @@ export default function App() {
     if (puzzleExhausted) return t('game.turn.movesUsed');
     if (tutorialComplete) return t('game.turn.tutorialDone');
     if (tutorial)
-      return thinking
-        ? t('game.turn.opponentResponding')
-        : t('game.turn.yours');
+      return thinking ? t('game.turn.opponentResponding') : t('game.turn.yours');
     if (state.status === 'draw') return t('game.turn.draw');
     if (match.mode === 'online') {
       if (state.status === 'won') {
@@ -1069,31 +1066,21 @@ export default function App() {
     }
     if (match.mode === 'endless') {
       if (thinking) return t('game.turn.aiAttacking');
-      return state.turn === aiPlayer
-        ? t('game.turn.aiTurn')
-        : t('game.turn.defend');
+      return state.turn === aiPlayer ? t('game.turn.aiTurn') : t('game.turn.defend');
     }
     if (match.mode === 'puzzle') {
       if (thinking) return t('game.turn.aiDefending');
-      return state.turn === 1
-        ? t('game.turn.yours')
-        : t('game.turn.aiTurn');
+      return state.turn === 1 ? t('game.turn.yours') : t('game.turn.aiTurn');
     }
     if (match.mode === 'pve' || match.mode === 'rotation') {
       if (thinking) return t('game.turn.aiThinking');
       if (match.mode === 'rotation' && rotationLocal) {
-        return state.turn === 1
-          ? t('game.turn.first')
-          : t('game.turn.second');
+        return state.turn === 1 ? t('game.turn.first') : t('game.turn.second');
       }
-      return state.turn === aiPlayer
-        ? t('game.turn.aiTurn')
-        : t('game.turn.yours');
+      return state.turn === aiPlayer ? t('game.turn.aiTurn') : t('game.turn.yours');
     }
     if (game.players === 2)
-      return state.turn === 1
-        ? t('game.turn.first')
-        : t('game.turn.second');
+      return state.turn === 1 ? t('game.turn.first') : t('game.turn.second');
     return t('game.turn.player', { player: state.turn });
   })();
 
@@ -1126,16 +1113,16 @@ export default function App() {
                 rows: game.rows,
               })
             : match.mode === 'pve'
-            ? t('game.mode.pve', {
-                difficulty: t(DIFFICULTY_KEYS[match.difficulty]),
-                cols: game.cols,
-                rows: game.rows,
-              })
-            : t('game.mode.pvp', {
-                players: t('menu.playerCount', { count: game.players }),
-                cols: game.cols,
-                rows: game.rows,
-              });
+              ? t('game.mode.pve', {
+                  difficulty: t(DIFFICULTY_KEYS[match.difficulty]),
+                  cols: game.cols,
+                  rows: game.rows,
+                })
+              : t('game.mode.pvp', {
+                  players: t('menu.playerCount', { count: game.players }),
+                  cols: game.cols,
+                  rows: game.rows,
+                });
 
   const canHint =
     match.mode === 'online' || match.mode === 'endless'
@@ -1220,7 +1207,10 @@ export default function App() {
             </div>
 
             {match.mode === 'online' ? (
-              <div className="score-inline online-inline" title={t('game.aria.onlineRoom')}>
+              <div
+                className="score-inline online-inline"
+                title={t('game.aria.onlineRoom')}
+              >
                 <span
                   className={`online-dot${
                     online.phase === 'playing'
@@ -1281,10 +1271,7 @@ export default function App() {
                   {tutorialComplete
                     ? t('game.complete')
                     : t('game.step', {
-                        current: Math.min(
-                          tutorialStep + 1,
-                          tutorial.steps.length,
-                        ),
+                        current: Math.min(tutorialStep + 1, tutorial.steps.length),
                         total: tutorial.steps.length,
                       })}
                 </span>
@@ -1294,9 +1281,7 @@ export default function App() {
                 className="score-inline puzzle-limits"
                 title={t('game.aria.moveLimit')}
               >
-                <span>
-                  {tp('game.limitMoves', puzzle.moveLimit)}
-                </span>
+                <span>{tp('game.limitMoves', puzzle.moveLimit)}</span>
                 <span className="score-draws">
                   {t('game.usedMoves', {
                     used: usedMoves,
@@ -1437,14 +1422,8 @@ export default function App() {
                       rotationFx.phase === 'settle'
                         ? rotationFx.final.heights
                         : rotationFx.dropped.heights,
-                    last:
-                      rotationFx.phase === 'drop'
-                        ? rotationFx.dropped.last
-                        : null,
-                    falls:
-                      rotationFx.phase === 'settle'
-                        ? rotationFx.falls
-                        : null,
+                    last: rotationFx.phase === 'drop' ? rotationFx.dropped.last : null,
+                    falls: rotationFx.phase === 'settle' ? rotationFx.falls : null,
                   }
             }
           />
@@ -1513,9 +1492,7 @@ export default function App() {
           )}
         </div>
 
-        {puzzleNoWin && (
-          <p className="puzzle-notice">{t('game.puzzleNoWin')}</p>
-        )}
+        {puzzleNoWin && <p className="puzzle-notice">{t('game.puzzleNoWin')}</p>}
 
         {endlessNotice && (
           <p className="puzzle-notice" key={endlessNotice.id}>
@@ -1547,9 +1524,7 @@ export default function App() {
           canHint={canHint}
           hintLoading={hintLoading}
           showHint={
-            game.players === 2 &&
-            match.mode !== 'online' &&
-            match.mode !== 'endless'
+            game.players === 2 && match.mode !== 'online' && match.mode !== 'endless'
           }
         />
       </main>

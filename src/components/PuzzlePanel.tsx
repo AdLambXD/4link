@@ -63,9 +63,7 @@ export function PuzzlePanel({
               no: String(puzzle.no).padStart(2, '0'),
             })}
           </span>
-          <span>
-            {tp('game.limitMoves', puzzle.moveLimit)}
-          </span>
+          <span>{tp('game.limitMoves', puzzle.moveLimit)}</span>
         </div>
 
         <div className="slip-body">
@@ -75,9 +73,7 @@ export function PuzzlePanel({
           {succeeded && hints > 0 && (
             <p className="slip-note">{tp('puzzle.hints', hints)}</p>
           )}
-          {!succeeded && (
-            <p className="slip-note">{text(puzzle.note)}</p>
-          )}
+          {!succeeded && <p className="slip-note">{text(puzzle.note)}</p>}
         </div>
 
         <div className="slip-actions">

@@ -50,7 +50,10 @@ describe('createGame', () => {
   });
 
   it('配置会被收敛到合法范围', () => {
-    const g = createGame(1, normalizeConfig({ cols: 10, rows: 10, win: 20, players: 99 }));
+    const g = createGame(
+      1,
+      normalizeConfig({ cols: 10, rows: 10, win: 20, players: 99 }),
+    );
     expect(g.config.win).toBe(10);
     expect(g.config.players).toBe(6);
   });
@@ -68,7 +71,7 @@ describe('重力落子', () => {
   it('落在该列最底部', () => {
     let g = createGame();
     g = drop(g, 2);
-    expect(g.board[0 * COLS + 2]).toBe(1);
+    expect(g.board[2]).toBe(1);
     expect(g.heights[2]).toBe(1);
 
     g = drop(g, 2);
@@ -160,10 +163,10 @@ describe('胜负判定', () => {
   it('斜向四连 ↘（直接检查判线）', () => {
     // D1, C2, B3, A4
     const board = new Array<0 | 1 | 2>(36).fill(0);
-    board[0 * COLS + 3] = 1;
-    board[1 * COLS + 2] = 1;
-    board[2 * COLS + 1] = 1;
-    board[3 * COLS + 0] = 1;
+    board[3] = 1;
+    board[8] = 1;
+    board[13] = 1;
+    board[18] = 1;
     expect(lineAt(board, 1, 2, 1)).toEqual([3, 8, 13, 18]);
     expect(lineAt(board, 1, 2, 2)).toBeNull();
   });

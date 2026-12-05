@@ -85,8 +85,7 @@ export const es = {
     'En un tablero cuadrado, elegid columna por turnos. La ficha cae hasta el hueco más bajo.',
   'menu.notes.play2':
     'De 2 a 6 jugadores comparten un dispositivo. Con 3 o más no hay IA ni pistas.',
-  'menu.notes.play3':
-    'Conecta 4 en 6×6 y 8×8; conecta 5 en 12×12 y 16×16.',
+  'menu.notes.play3': 'Conecta 4 en 6×6 y 8×8; conecta 5 en 12×12 y 16×16.',
   'menu.notes.play4':
     'Empieza por las columnas centrales. Las diagonales y las amenazas dobles son las más fáciles de pasar por alto.',
   'menu.notes.appearance':
@@ -177,8 +176,7 @@ export const es = {
   'game.usedMoves': 'Usadas {used} / {limit}',
   'game.draws': 'Empates {count}',
   'game.tutorialWrongColumn': 'Prueba la columna {col} esta vez.',
-  'game.puzzleNoWin':
-    'No hay victoria forzada dentro del límite. Reinicia o pulsa R.',
+  'game.puzzleNoWin': 'No hay victoria forzada dentro del límite. Reinicia o pulsa R.',
 
   'board.defaultTitle': 'Cuatro en línea',
   'board.defaultMeta': '{cols} × {rows} · conecta {win}',
@@ -409,7 +407,8 @@ export const es = {
   'board.onlineMeta': '{cols} × {rows} · Sala {code}',
   'board.onlineFooterHost': 'EN LÍNEA · el anfitrión mueve primero · P2P',
   'board.onlineFooterGuest': 'EN LÍNEA · tú mueves segundo · P2P',
-  'board.onlineFooterHostRelay': 'EN LÍNEA · el anfitrión mueve primero · repetidor WebSocket',
+  'board.onlineFooterHostRelay':
+    'EN LÍNEA · el anfitrión mueve primero · repetidor WebSocket',
   'board.onlineFooterGuestRelay': 'EN LÍNEA · tú mueves segundo · repetidor WebSocket',
 
   'result.opponentWins': 'Gana el rival',
@@ -437,8 +436,7 @@ export const es = {
     'Cuando el tablero se llena, sube una fila y la fila superior sale; el juego continúa.',
   'menu.notes.endless3':
     'La ronda termina cuando la IA conecta cuatro. Tu puntuación es el número de jugadas; el mejor se guarda en este dispositivo.',
-  'menu.notes.endless4':
-    'Sin fin está fijado en Difícil y solo ofrece 6×6 y 8×8.',
+  'menu.notes.endless4': 'Sin fin está fijado en Difícil y solo ofrece 6×6 y 8×8.',
   'menu.colophonEndless': 'Teclas 1–0 sueltan · R reinicia · sin deshacer en sin fin',
 
   'game.mode.endless': 'Sin fin · {cols}×{rows}',
@@ -450,16 +448,14 @@ export const es = {
     other: 'Sobreviviste {count} jugadas',
   },
   'game.aria.endlessProgress': 'Progreso sin fin',
-  'game.endlessNotice.ignoredWin':
-    'Aquí los cuatros no ganan: sigue bloqueando a la IA.',
+  'game.endlessNotice.ignoredWin': 'Aquí los cuatros no ganan: sigue bloqueando a la IA.',
   'game.endlessNotice.scrolled': 'El tablero subió una fila. Continúa.',
   'game.endlessNotice.winAndScroll':
     'Aquí los cuatros no ganan: el tablero subió una fila. Continúa.',
 
   'board.endlessTitle': 'Defensa sin fin',
   'board.endlessMeta': '{cols} × {rows} · Bloquea a la IA',
-  'board.endlessFooter':
-    'SIN FIN · tus cuatros no ganan · aguanta todo lo que puedas',
+  'board.endlessFooter': 'SIN FIN · tus cuatros no ganan · aguanta todo lo que puedas',
 
   'endless.head': 'SIN FIN · {size}×{size}',
   'endless.aiWins': 'La IA conectó cuatro',

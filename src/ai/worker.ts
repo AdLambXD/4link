@@ -1,9 +1,4 @@
-import {
-  chooseMove,
-  type Difficulty,
-  type MoveOptions,
-  type MoveResult,
-} from './engine';
+import { chooseMove, type Difficulty, type MoveOptions, type MoveResult } from './engine';
 import { chooseRotationMove } from './rotation';
 import type { DuoPlayer, GameConfig } from '../game/rules';
 
@@ -29,8 +24,7 @@ const ctx = self as unknown as {
 };
 
 ctx.onmessage = (event) => {
-  const { id, board, heights, player, difficulty, config, options } =
-    event.data;
+  const { id, board, heights, player, difficulty, config, options } = event.data;
   const result = options?.rotation
     ? chooseRotationMove(board, heights, player, difficulty, config)
     : chooseMove(board, heights, player, difficulty, config, options);

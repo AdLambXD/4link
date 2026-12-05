@@ -171,7 +171,8 @@ export function connectRelay(
   }
 
   function announceLeave() {
-    for (const id of [...peers]) {
+    const ids = Array.from(peers);
+    for (const id of ids) {
       peers.delete(id);
       handlers.onPeerLeave(id);
     }

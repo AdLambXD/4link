@@ -7,18 +7,9 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import {
-  resolveLocale,
-  translate,
-  translatePlural,
-  type TranslateParams,
-} from './core';
+import { resolveLocale, translate, translatePlural, type TranslateParams } from './core';
 import type { PluralKey, StringKey } from './messages';
-import {
-  pickText,
-  type Locale,
-  type LocalizedText,
-} from './types';
+import { pickText, type Locale, type LocalizedText } from './types';
 
 export const LANGUAGE_STORAGE_KEY = '4link.lang.v1';
 
@@ -50,9 +41,7 @@ function browserLanguages(): string[] {
 function updateDocument(locale: Locale, title: string, description: string) {
   document.documentElement.lang = locale;
   document.title = title;
-  const meta = document.querySelector<HTMLMetaElement>(
-    'meta[name="description"]',
-  );
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
   if (meta) meta.content = description;
 }
 
@@ -71,8 +60,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const t = useCallback(
-    (key: StringKey, params?: TranslateParams) =>
-      translate(locale, key, params),
+    (key: StringKey, params?: TranslateParams) => translate(locale, key, params),
     [locale],
   );
 
@@ -82,10 +70,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     [locale],
   );
 
-  const text = useCallback(
-    (value: LocalizedText) => pickText(value, locale),
-    [locale],
-  );
+  const text = useCallback((value: LocalizedText) => pickText(value, locale), [locale]);
 
   useEffect(() => {
     updateDocument(locale, t('app.title'), t('app.description'));

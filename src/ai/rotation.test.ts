@@ -42,17 +42,11 @@ describe('旋转模式 AI', () => {
     const heights = new Array(8).fill(0);
     board[0] = 1;
     heights[0] = 1;
-    board[0 * 8 + 1] = 2;
+    board[1] = 2;
     heights[1] = 1;
 
     const started = performance.now();
-    const result = chooseRotationMove(
-      board,
-      heights,
-      1,
-      'hard',
-      makeConfig(8, 2),
-    );
+    const result = chooseRotationMove(board, heights, 1, 'hard', makeConfig(8, 2));
 
     expect(result.col).toBeGreaterThanOrEqual(0);
     expect(result.col).toBeLessThan(8);

@@ -55,9 +55,7 @@ describe('多语言字典', () => {
   it('插值会替换参数并保留未知占位符', () => {
     expect(interpolate('{a} + {b}', { a: 1, b: 2 })).toBe('1 + 2');
     expect(interpolate('{a} + {b}', { a: 1 })).toBe('1 + {b}');
-    expect(
-      translate('zh-CN', 'game.lesson', { no: 2, total: 6 }),
-    ).toBe('课程 2 / 6');
+    expect(translate('zh-CN', 'game.lesson', { no: 2, total: 6 })).toBe('课程 2 / 6');
   });
 
   it('英文按数量选择单复数，中文统一用 other', () => {
@@ -78,12 +76,7 @@ describe('多语言字典', () => {
 
     for (const lesson of TUTORIALS) {
       for (const locale of LOCALES) {
-        for (const field of [
-          lesson.title,
-          lesson.goal,
-          lesson.tip,
-          lesson.done,
-        ]) {
+        for (const field of [lesson.title, lesson.goal, lesson.tip, lesson.done]) {
           expect(pickText(field, locale).trim().length).toBeGreaterThan(0);
         }
         for (const step of lesson.steps) {

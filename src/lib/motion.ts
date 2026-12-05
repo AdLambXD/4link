@@ -40,10 +40,7 @@ export function dropDurationMs(cells: number): number {
 
 /** 旋转后棋子塌落到新底部的时间。 */
 export function settleDurationMs(cells: number): number {
-  return Math.min(
-    SETTLE_BASE_MS + clampCells(cells) * SETTLE_PER_CELL_MS,
-    SETTLE_MAX_MS,
-  );
+  return Math.min(SETTLE_BASE_MS + clampCells(cells) * SETTLE_PER_CELL_MS, SETTLE_MAX_MS);
 }
 
 /** 塌落阶段某一列的开始延迟。 */

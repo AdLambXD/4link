@@ -8,14 +8,7 @@
  * 与无尽模式一样，这里只做规则包装，`rules.ts` 保持通用。
  */
 
-import {
-  drop,
-  idx,
-  lineAt,
-  type Cell,
-  type GameState,
-  type Player,
-} from './rules';
+import { drop, idx, lineAt, type Cell, type GameState, type Player } from './rules';
 
 export interface RotationMove {
   readonly state: GameState;

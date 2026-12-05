@@ -83,12 +83,8 @@ describe('棋盘自定义', () => {
 
   it('能判断是否做过棋盘自定义', () => {
     expect(hasBoardCustomization(DEFAULT_BOARD)).toBe(false);
-    expect(hasBoardCustomization({ ...DEFAULT_BOARD, style: 'handdrawn' })).toBe(
-      true,
-    );
-    expect(hasBoardCustomization({ ...DEFAULT_BOARD, face: '#123456' })).toBe(
-      true,
-    );
+    expect(hasBoardCustomization({ ...DEFAULT_BOARD, style: 'handdrawn' })).toBe(true);
+    expect(hasBoardCustomization({ ...DEFAULT_BOARD, face: '#123456' })).toBe(true);
     expect(hasBoardCustomization({ ...DEFAULT_BOARD, image: PNG })).toBe(true);
     // 只调整蒙版不算自定义，因为没有背景图时它不会生效。
     expect(hasBoardCustomization({ ...DEFAULT_BOARD, veil: 0.6 })).toBe(false);

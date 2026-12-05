@@ -85,8 +85,7 @@ export const fr = {
     'Sur un plateau carré, choisissez une colonne à tour de rôle. Le pion tombe jusqu’au point libre le plus bas.',
   'menu.notes.play2':
     'De 2 à 6 joueurs partagent un appareil. L’IA et les indices ne sont pas disponibles à 3 joueurs ou plus.',
-  'menu.notes.play3':
-    'Alignez 4 sur 6×6 et 8×8 ; alignez 5 sur 12×12 et 16×16.',
+  'menu.notes.play3': 'Alignez 4 sur 6×6 et 8×8 ; alignez 5 sur 12×12 et 16×16.',
   'menu.notes.play4':
     'Prenez d’abord les colonnes centrales. Les diagonales et les doubles menaces sont les plus faciles à manquer.',
   'menu.notes.appearance':
@@ -266,8 +265,7 @@ export const fr = {
   'errors.image.unreadable': 'Impossible de lire cette image',
   'errors.image.invalidSize': 'La taille de l’image est invalide',
   'errors.image.unsupported': 'Ce navigateur ne peut pas traiter les images',
-  'errors.image.tooComplex':
-    'L’image est trop complexe. Essayez-en une plus simple.',
+  'errors.image.tooComplex': 'L’image est trop complexe. Essayez-en une plus simple.',
   'errors.image.failed': 'Impossible de traiter l’image. Veuillez réessayer.',
 
   /* ---------- Rotation ---------- */
@@ -387,16 +385,14 @@ export const fr = {
   'online.notice.reconnecting': 'Connexion perdue : reconnexion au relais…',
 
   'online.error.roomFull': 'Salon plein : cette partie 1v1 a déjà commencé.',
-  'online.error.invalidCode':
-    'Les codes font 5 lettres ou chiffres, par ex. 4K7QP.',
+  'online.error.invalidCode': 'Les codes font 5 lettres ou chiffres, par ex. 4K7QP.',
   'online.error.connect':
     'Impossible de rejoindre le salon. Vérifiez votre réseau et réessayez.',
   'online.error.signal':
     'Échec de la signalisation ({detail}). Vérifiez votre réseau et réessayez.',
   'online.error.relay':
     'Impossible d’atteindre le relais ({detail}). Vérifiez l’adresse ou passez en direct.',
-  'online.error.relayUrl':
-    'L’adresse du relais doit commencer par ws:// ou wss://.',
+  'online.error.relayUrl': 'L’adresse du relais doit commencer par ws:// ou wss://.',
 
   'game.mode.online': 'En ligne · {code} · {cols}×{rows}',
   'game.turn.opponentTurn': 'Tour de l’adversaire',
@@ -412,10 +408,8 @@ export const fr = {
   'board.onlineMeta': '{cols} × {rows} · Salon {code}',
   'board.onlineFooterHost': 'EN LIGNE · l’hôte commence · P2P',
   'board.onlineFooterGuest': 'EN LIGNE · vous jouez en second · P2P',
-  'board.onlineFooterHostRelay':
-    'EN LIGNE · l’hôte commence · relais WebSocket',
-  'board.onlineFooterGuestRelay':
-    'EN LIGNE · vous jouez en second · relais WebSocket',
+  'board.onlineFooterHostRelay': 'EN LIGNE · l’hôte commence · relais WebSocket',
+  'board.onlineFooterGuestRelay': 'EN LIGNE · vous jouez en second · relais WebSocket',
 
   'result.opponentWins': 'L’adversaire gagne',
   'result.rematchPending': 'Revanche demandée : en attente de l’adversaire.',
@@ -442,8 +436,7 @@ export const fr = {
     'Quand le plateau se remplit, il monte d’une ligne et la ligne du haut disparaît ; la partie continue.',
   'menu.notes.endless3':
     'La série s’arrête quand l’IA aligne quatre. Votre score est le nombre de coups joués ; le record est enregistré sur cet appareil.',
-  'menu.notes.endless4':
-    'Sans fin est fixé en Difficile et ne propose que 6×6 et 8×8.',
+  'menu.notes.endless4': 'Sans fin est fixé en Difficile et ne propose que 6×6 et 8×8.',
   'menu.colophonEndless':
     'Touches 1–0 pour poser · R recommencer · pas d’annulation en sans fin',
 
@@ -458,8 +451,7 @@ export const fr = {
   'game.aria.endlessProgress': 'Progression sans fin',
   'game.endlessNotice.ignoredWin':
     'Ici, les alignements de quatre ne gagnent pas : continuez à bloquer l’IA.',
-  'game.endlessNotice.scrolled':
-    'Le plateau a monté d’une ligne. Continuez.',
+  'game.endlessNotice.scrolled': 'Le plateau a monté d’une ligne. Continuez.',
   'game.endlessNotice.winAndScroll':
     'Ici, les alignements de quatre ne gagnent pas : le plateau a monté d’une ligne. Continuez.',
 

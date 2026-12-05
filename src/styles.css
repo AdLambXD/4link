@@ -46,9 +46,10 @@
   --board-dot: #3e3020;
 
   --font-display: 'Arial Black', 'Helvetica Neue', 'Segoe UI', sans-serif;
-  --font-ui: 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
-    'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans Devanagari', 'Nirmala UI',
-    'Noto Sans Arabic', 'Tahoma', system-ui, sans-serif;
+  --font-ui:
+    'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Yu Gothic UI',
+    'Noto Sans JP', 'Noto Sans Devanagari', 'Nirmala UI', 'Noto Sans Arabic', 'Tahoma',
+    system-ui, sans-serif;
   --font-mono: 'Cascadia Mono', Consolas, 'SFMono-Regular', ui-monospace, monospace;
 }
 
@@ -77,13 +78,11 @@ body {
   font-family: var(--font-ui);
   background-color: var(--paper);
   background-image:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0 9px,
-      rgba(120, 95, 60, 0.022) 9px 10px
-    ),
+    repeating-linear-gradient(0deg, transparent 0 9px, rgba(120, 95, 60, 0.022) 9px 10px),
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
-  background-size: auto, 140px 140px;
+  background-size:
+    auto,
+    140px 140px;
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   transition:
@@ -93,46 +92,43 @@ body {
 
 html[data-skin='kaya'] body {
   background-image:
-    radial-gradient(
-      ellipse at 50% -10%,
-      rgba(255, 232, 190, 0.35),
-      transparent 58%
-    ),
+    radial-gradient(ellipse at 50% -10%, rgba(255, 232, 190, 0.35), transparent 58%),
     repeating-linear-gradient(
       90deg,
       transparent 0 17px,
       rgba(90, 55, 20, 0.045) 17px 18px
     ),
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
-  background-size: auto, auto, 140px 140px;
+  background-size:
+    auto,
+    auto,
+    140px 140px;
 }
 
 html[data-skin='celadon'] body {
   background-image:
-    radial-gradient(
-      circle at 20% 15%,
-      rgba(255, 255, 255, 0.3) 0 1px,
-      transparent 1.5px
-    ),
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.3) 0 1px, transparent 1.5px),
     linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 42%),
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
-  background-size: 23px 23px, auto, 140px 140px;
+  background-size:
+    23px 23px,
+    auto,
+    140px 140px;
 }
 
 html[data-skin='indigo'] body {
   background-image:
-    radial-gradient(
-      ellipse at 50% -8%,
-      rgba(118, 158, 220, 0.2),
-      transparent 58%
-    ),
+    radial-gradient(ellipse at 50% -8%, rgba(118, 158, 220, 0.2), transparent 58%),
     repeating-linear-gradient(
       0deg,
       transparent 0 16px,
       rgba(255, 255, 255, 0.018) 16px 17px
     ),
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
-  background-size: auto, auto, 140px 140px;
+  background-size:
+    auto,
+    auto,
+    140px 140px;
 }
 
 h1,
@@ -1178,7 +1174,7 @@ button {
 /* 旋转阶段：整块棋盘顺时针转 90°。中途稍微缩小，四角才不会扫出棋盘框。 */
 .board.is-rotating {
   transform-origin: 50% 50%;
-  animation: board-spin 0.47s cubic-bezier(0.45, 0.05, 0.25, 1) both;
+  animation: board-spin var(--rotate-ms, 470ms) cubic-bezier(0.45, 0.05, 0.25, 1) both;
 }
 
 @keyframes board-spin {
@@ -1687,7 +1683,9 @@ button {
   border: 2px solid var(--accent);
   border-radius: 50%;
   background: var(--paper-hi);
-  box-shadow: inset 0 0 0 2px var(--paper-hi), inset 0 0 0 3px var(--accent);
+  box-shadow:
+    inset 0 0 0 2px var(--paper-hi),
+    inset 0 0 0 3px var(--accent);
   color: var(--accent);
   font-family: var(--font-display);
   font-size: 14px;

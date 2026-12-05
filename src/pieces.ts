@@ -16,8 +16,7 @@ export const EMPTY_PIECES: PieceCustomization = { colors: {}, images: {} };
 export const MAX_PIECE_DATA_URL_LENGTH = 480_000;
 
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
-const IMAGE_DATA_URL =
-  /^data:image\/(?:png|jpeg|webp);base64,[a-z0-9+/]+=*$/i;
+const IMAGE_DATA_URL = /^data:image\/(?:png|jpeg|webp);base64,[a-z0-9+/]+=*$/i;
 
 export function isHexColor(value: unknown): value is string {
   return typeof value === 'string' && HEX_COLOR.test(value);
@@ -72,8 +71,5 @@ export function pieceImage(
 }
 
 export function hasPieceCustomization(pieces: PieceCustomization): boolean {
-  return (
-    Object.keys(pieces.colors).length > 0 ||
-    Object.keys(pieces.images).length > 0
-  );
+  return Object.keys(pieces.colors).length > 0 || Object.keys(pieces.images).length > 0;
 }

@@ -81,8 +81,7 @@ export const ja = {
     '正方形の盤で交互に列を選びます。石はその列の一番下の空きマスまで落ちます。',
   'menu.notes.play2':
     '2〜6 人で 1 台を共有します。3 人以上では AI とヒントは使えません。',
-  'menu.notes.play3':
-    '6×6 と 8×8 は 4 連、12×12 と 16×16 は 5 連で勝ちです。',
+  'menu.notes.play3': '6×6 と 8×8 は 4 連、12×12 と 16×16 は 5 連で勝ちです。',
   'menu.notes.play4':
     'まず中央の列を狙いましょう。斜めの線と二重の脅威を見落としがちです。',
   'menu.notes.appearance':
@@ -170,8 +169,7 @@ export const ja = {
   'game.usedMoves': '使用 {used} / {limit}',
   'game.draws': '引き分け {count}',
   'game.tutorialWrongColumn': '今は {col} 列に置いてみましょう。',
-  'game.puzzleNoWin':
-    '手数制限内に必勝手はありません。やり直すか R を押してください。',
+  'game.puzzleNoWin': '手数制限内に必勝手はありません。やり直すか R を押してください。',
 
   'board.defaultTitle': '四目並べ',
   'board.defaultMeta': '{cols} × {rows} · {win} 連',
@@ -227,8 +225,7 @@ export const ja = {
   'tutorial.allComplete': 'すべて完了',
   'tutorial.complete': 'チュートリアル完了',
   'tutorial.nextLesson': '次のレッスン：{title}',
-  'tutorial.mastered':
-    '落とすこと、つなげること、ブロック、勝敗の優先順位を学びました。',
+  'tutorial.mastered': '落とすこと、つなげること、ブロック、勝敗の優先順位を学びました。',
   'tutorial.next': '次のレッスン',
   'tutorial.practice': 'もう一度練習',
   'tutorial.menu': 'メニューに戻る',
@@ -270,7 +267,8 @@ export const ja = {
   'menu.startRotation': '回転対局を開始',
   'menu.notes.rotation1':
     '石を置くたびに盤が時計回りに 90° 回り、石は新しい下方向へ落ち直します。',
-  'menu.notes.rotation2': '回転や落下のあとにできた線も、どちらのプレイヤーでも勝利です。',
+  'menu.notes.rotation2':
+    '回転や落下のあとにできた線も、どちらのプレイヤーでも勝利です。',
   'menu.notes.rotation3': '同時に両者が線を作った場合は、着手した側の勝ちです。',
   'menu.notes.rotation4':
     '置いた瞬間に勝利が決まるか盤が埋まった場合は回転せず、そのまま終局します。',
@@ -364,7 +362,8 @@ export const ja = {
     '相手が退出しましたが、ルームは開いています。同じコードで再参加すれば再開できます。',
   'online.notice.probe':
     '新しい接続が来ました。現在の相手がまだオンラインか確認しています…',
-  'online.notice.kickedFull': 'ルームが満員です。追加のプレイヤーには退出してもらいました。',
+  'online.notice.kickedFull':
+    'ルームが満員です。追加のプレイヤーには退出してもらいました。',
   'online.notice.syncTimeout':
     'ホストから盤が届きません。再同期するか、退出して同じコードで再参加してください。',
   'online.notice.resyncing': '盤を再同期中…',
@@ -372,11 +371,14 @@ export const ja = {
 
   'online.error.roomFull': 'ルームが満員です。この 1 対 1 の対局はすでに始まっています。',
   'online.error.invalidCode': 'ルームコードは 5 文字の英数字です（例：4K7QP）。',
-  'online.error.connect': 'ルームに参加できませんでした。回線を確認して再試行してください。',
-  'online.error.signal': 'シグナリングに失敗しました（{detail}）。回線を確認して再試行してください。',
+  'online.error.connect':
+    'ルームに参加できませんでした。回線を確認して再試行してください。',
+  'online.error.signal':
+    'シグナリングに失敗しました（{detail}）。回線を確認して再試行してください。',
   'online.error.relay':
     'リレーに接続できませんでした（{detail}）。アドレスを確認するか、直接接続に切り替えてください。',
-  'online.error.relayUrl': 'リレーのアドレスは ws:// または wss:// で始まる必要があります。',
+  'online.error.relayUrl':
+    'リレーのアドレスは ws:// または wss:// で始まる必要があります。',
 
   'game.mode.online': 'オンライン · {code} · {cols}×{rows}',
   'game.turn.opponentTurn': '相手の番',
@@ -429,7 +431,8 @@ export const ja = {
     other: '{count} 手耐えました',
   },
   'game.aria.endlessProgress': 'エンドレスの進捗',
-  'game.endlessNotice.ignoredWin': 'ここでは四連は勝ちになりません。AI を防ぎ続けてください。',
+  'game.endlessNotice.ignoredWin':
+    'ここでは四連は勝ちになりません。AI を防ぎ続けてください。',
   'game.endlessNotice.scrolled': '盤が 1 行上にスクロールしました。続けましょう。',
   'game.endlessNotice.winAndScroll':
     'ここでは四連は勝ちになりません。盤が 1 行上にスクロールしました。続けましょう。',

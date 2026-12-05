@@ -19,9 +19,7 @@ export type LocalizedText = Readonly<Record<Locale, string>>;
 export const FALLBACK_LOCALE: Locale = 'zh-CN';
 
 export function isLocale(value: unknown): value is Locale {
-  return (
-    typeof value === 'string' && (LOCALES as readonly string[]).includes(value)
-  );
+  return typeof value === 'string' && (LOCALES as readonly string[]).includes(value);
 }
 
 /**

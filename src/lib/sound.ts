@@ -1,11 +1,12 @@
-let ctx: AudioContext | null = null;
+﻿let ctx: AudioContext | null = null;
 
 /** 极简落子音效，失败静默忽略。不同玩家用不同音高。 */
 export function playDrop(player: number, enabled: boolean): void {
   if (!enabled) return;
   try {
     ctx ??= new AudioContext();
-    if (ctx.state === 'suspended') void ctx.resume();
+    // 自动播放策略可能拒绝恢复：吞掉拒绝，避免 unhandled rejection
+    if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
 
     const t = ctx.currentTime;
     const base = Math.max(180, 420 - (Math.max(1, player) - 1) * 46);
@@ -31,7 +32,8 @@ export function playWin(enabled: boolean): void {
   if (!enabled) return;
   try {
     ctx ??= new AudioContext();
-    if (ctx.state === 'suspended') void ctx.resume();
+    // 自动播放策略可能拒绝恢复：吞掉拒绝，避免 unhandled rejection
+    if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
 
     const t = ctx.currentTime;
     [523.25, 659.25, 783.99].forEach((freq, i) => {

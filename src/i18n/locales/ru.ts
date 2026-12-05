@@ -89,8 +89,7 @@ export const ru = {
     'На квадратном поле игроки по очереди выбирают столбец. Камень падает до самого нижнего свободного места.',
   'menu.notes.play2':
     'От 2 до 6 игроков делят одно устройство. При 3 и более игроках ИИ и подсказки недоступны.',
-  'menu.notes.play3':
-    'Соберите 4 в ряд на 6×6 и 8×8; соберите 5 на 12×12 и 16×16.',
+  'menu.notes.play3': 'Соберите 4 в ряд на 6×6 и 8×8; соберите 5 на 12×12 и 16×16.',
   'menu.notes.play4':
     'Сначала занимайте центральные столбцы. Диагонали и двойные угрозы пропустить проще всего.',
   'menu.notes.appearance':
@@ -98,8 +97,7 @@ export const ru = {
   'menu.colophon': 'Клавиши 1–0 бросают · ESC отменяет · R перезапускает',
 
   'settings.title': 'Настройки',
-  'settings.subtitle':
-    'Тема, поле и внешний вид камней. Изменения применяются сразу.',
+  'settings.subtitle': 'Тема, поле и внешний вид камней. Изменения применяются сразу.',
   'settings.languageHeading': 'Язык',
   'settings.languageNote': 'ИНТЕРФЕЙС / ЯЗЫК',
   'settings.languageHint':
@@ -141,13 +139,11 @@ export const ru = {
   'settings.uploadBackground': 'Загрузить фон',
   'settings.changeBackground': 'Изменить фон',
   'settings.veil': 'Затемнение фона',
-  'settings.boardSupport':
-    'PNG / JPG / WebP, до 12 МБ. Сохраняется на этом устройстве.',
+  'settings.boardSupport': 'PNG / JPG / WebP, до 12 МБ. Сохраняется на этом устройстве.',
   'settings.resetBoard': 'Сбросить поле',
   'settings.saved': 'Внешний вид сохранён на этом устройстве',
   'settings.done': 'Готово',
-  'settings.errorFallback':
-    'Не удалось обработать изображение. Попробуйте ещё раз.',
+  'settings.errorFallback': 'Не удалось обработать изображение. Попробуйте ещё раз.',
 
   'game.backAria': 'Назад в меню',
   'game.settingsAria': 'Открыть настройки',
@@ -247,8 +243,7 @@ export const ru = {
   'tutorial.allComplete': 'Всё пройдено',
   'tutorial.complete': 'Обучение завершено',
   'tutorial.nextLesson': 'Следующий урок: {title}',
-  'tutorial.mastered':
-    'Вы изучили бросание, соединение, блокировку и приоритет победы.',
+  'tutorial.mastered': 'Вы изучили бросание, соединение, блокировку и приоритет победы.',
   'tutorial.next': 'Следующий урок',
   'tutorial.practice': 'Повторить практику',
   'tutorial.menu': 'Назад в меню',
@@ -277,10 +272,8 @@ export const ru = {
   'errors.image.unreadable': 'Не удалось прочитать это изображение',
   'errors.image.invalidSize': 'Недопустимый размер изображения',
   'errors.image.unsupported': 'Этот браузер не может обрабатывать изображения',
-  'errors.image.tooComplex':
-    'Изображение слишком сложное. Попробуйте более простое.',
-  'errors.image.failed':
-    'Не удалось обработать изображение. Попробуйте ещё раз.',
+  'errors.image.tooComplex': 'Изображение слишком сложное. Попробуйте более простое.',
+  'errors.image.failed': 'Не удалось обработать изображение. Попробуйте ещё раз.',
 
   /* ---------- Rotation ---------- */
   'menu.mode.rotation': 'Вращение',
@@ -334,8 +327,7 @@ export const ru = {
     'Создатель комнаты становится хозяином и ходит первым; соперник входит с тем же кодом.',
   'menu.notes.online2':
     'По умолчанию ходы идут напрямую между устройствами; если симметричный NAT или корпоративная сеть это блокируют, переключите комнату на ретранслятор WebSocket.',
-  'menu.notes.online3':
-    'Онлайн — это 1 на 1; размер поля выбирает хозяин комнаты.',
+  'menu.notes.online3': 'Онлайн — это 1 на 1; размер поля выбирает хозяин комнаты.',
   'menu.notes.online4':
     'Если кто-то отключился, комната остаётся открытой — войдите с тем же кодом, чтобы продолжить.',
 
@@ -394,25 +386,21 @@ export const ru = {
     'Соперник вышел, но комната остаётся открытой: войдите с тем же кодом, чтобы продолжить.',
   'online.notice.probe':
     'Пришло новое подключение; проверяем, в сети ли текущий соперник…',
-  'online.notice.kickedFull':
-    'Комната заполнена — лишнего игрока попросили выйти.',
+  'online.notice.kickedFull': 'Комната заполнена — лишнего игрока попросили выйти.',
   'online.notice.syncTimeout':
     'Поле от хозяина всё ещё не пришло. Попробуйте синхронизировать заново или выйдите и войдите с тем же кодом.',
   'online.notice.resyncing': 'Синхронизируем поле заново…',
-  'online.notice.reconnecting':
-    'Соединение потеряно — переподключаемся к ретранслятору…',
+  'online.notice.reconnecting': 'Соединение потеряно — переподключаемся к ретранслятору…',
 
   'online.error.roomFull': 'Комната заполнена: эта игра 1 на 1 уже началась.',
-  'online.error.invalidCode':
-    'Код комнаты состоит из 5 букв или цифр, например 4K7QP.',
+  'online.error.invalidCode': 'Код комнаты состоит из 5 букв или цифр, например 4K7QP.',
   'online.error.connect':
     'Не удалось войти в комнату. Проверьте сеть и попробуйте снова.',
   'online.error.signal':
     'Ошибка сигнализации ({detail}). Проверьте сеть и попробуйте снова.',
   'online.error.relay':
     'Ретранслятор недоступен ({detail}). Проверьте адрес или переключитесь на прямое подключение.',
-  'online.error.relayUrl':
-    'Адрес ретранслятора должен начинаться с ws:// или wss://.',
+  'online.error.relayUrl': 'Адрес ретранслятора должен начинаться с ws:// или wss://.',
 
   'game.mode.online': 'Онлайн · {code} · {cols}×{rows}',
   'game.turn.opponentTurn': 'Ход соперника',
@@ -428,10 +416,8 @@ export const ru = {
   'board.onlineMeta': '{cols} × {rows} · Комната {code}',
   'board.onlineFooterHost': 'ОНЛАЙН · хозяин ходит первым · P2P',
   'board.onlineFooterGuest': 'ОНЛАЙН · вы ходите вторым · P2P',
-  'board.onlineFooterHostRelay':
-    'ОНЛАЙН · хозяин ходит первым · ретранслятор WebSocket',
-  'board.onlineFooterGuestRelay':
-    'ОНЛАЙН · вы ходите вторым · ретранслятор WebSocket',
+  'board.onlineFooterHostRelay': 'ОНЛАЙН · хозяин ходит первым · ретранслятор WebSocket',
+  'board.onlineFooterGuestRelay': 'ОНЛАЙН · вы ходите вторым · ретранслятор WebSocket',
 
   'result.opponentWins': 'Соперник победил',
   'result.rematchPending': 'Запрошен матч-реванш — ждём соперника.',
@@ -480,8 +466,7 @@ export const ru = {
   'game.aria.endlessProgress': 'Прогресс бесконечного режима',
   'game.endlessNotice.ignoredWin':
     'Здесь четвёрки не побеждают — продолжайте блокировать ИИ.',
-  'game.endlessNotice.scrolled':
-    'Поле сдвинулось на строку вверх. Продолжайте.',
+  'game.endlessNotice.scrolled': 'Поле сдвинулось на строку вверх. Продолжайте.',
   'game.endlessNotice.winAndScroll':
     'Здесь четвёрки не побеждают — поле сдвинулось на строку вверх. Продолжайте.',
 

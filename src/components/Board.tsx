@@ -2,7 +2,12 @@ import { useState, type CSSProperties } from 'react';
 import type { BoardStyle } from '../board';
 import { colLabel, idx, type Cell, type GameState } from '../game/rules';
 import { useI18n } from '../i18n';
-import { dropDurationMs, settleDelayMs, settleDurationMs } from '../lib/motion';
+import {
+  ROTATE_MS,
+  dropDurationMs,
+  settleDelayMs,
+  settleDurationMs,
+} from '../lib/motion';
 
 /** 旋转动画的三个阶段：落子、旋转、塌落。 */
 export interface BoardRotationFx {
@@ -52,13 +57,7 @@ interface Point {
   y: number;
 }
 
-function bezierPoint(
-  a: Point,
-  b: Point,
-  c: Point,
-  d: Point,
-  t: number,
-): Point {
+function bezierPoint(a: Point, b: Point, c: Point, d: Point, t: number): Point {
   const u = 1 - t;
   const w0 = u * u * u;
   const w1 = 3 * u * u * t;
@@ -127,8 +126,7 @@ function roughRibbon(
 
     // 起笔收锋、行笔加重，再叠一点墨色不匀。
     const taper = 0.5 + 0.5 * Math.sin(Math.PI * t) ** 0.55;
-    const pressure =
-      taper * (0.78 + 0.5 * (0.5 + 0.5 * noise(seed + 20 + t * 6)));
+    const pressure = taper * (0.78 + 0.5 * (0.5 + 0.5 * noise(seed + 20 + t * 6)));
     const half = (width * pressure) / 2;
     const ox = (-dy / d) * half;
     const oy = (dx / d) * half;
@@ -216,14 +214,19 @@ export function Board({
   });
 
   return (
-    <div className={`board-frame${impactSeq > 0 ? (impactSeq % 2 === 1 ? ' impact-a' : ' impact-b') : ''}`}>
+    <div
+      className={`board-frame${impactSeq > 0 ? (impactSeq % 2 === 1 ? ' impact-a' : ' impact-b') : ''}`}
+    >
       <div className="board-meta">
         <span className="board-title">{boardTitle}</span>
         <span>{boardMeta}</span>
       </div>
 
       <div className="board-grid">
-        <div className="col-labels" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
+        <div
+          className="col-labels"
+          style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}
+        >
           {Array.from({ length: cols }, (_, c) => (
             <span
               key={c}
@@ -242,6 +245,7 @@ export function Board({
 
         <div
           className={`board${rotating ? ' is-rotating' : ''}`}
+          style={{ '--rotate-ms': `${ROTATE_MS}ms` } as CSSProperties}
           onMouseLeave={() => setHover(null)}
         >
           <div className="board-veil" aria-hidden="true" />
@@ -261,33 +265,25 @@ export function Board({
             {boardStyle === 'handdrawn' ? (
               <g fill="var(--board-grid)" stroke="none">
                 <g>
-                  {roughFramePaths(edge, lineWidth * 3.6, step, 3.1).map(
+                  {roughFramePaths(edge, lineWidth * 3.6, step, 3.1).map((d, i) => (
+                    <path key={i} d={d} />
+                  ))}
+                </g>
+                <g opacity={0.55}>
+                  {roughFramePaths(edge - 0.3, lineWidth * 1.2, step, 9.7, 0.22).map(
                     (d, i) => (
                       <path key={i} d={d} />
                     ),
                   )}
-                </g>
-                <g opacity={0.55}>
-                  {roughFramePaths(
-                    edge - 0.3,
-                    lineWidth * 1.2,
-                    step,
-                    9.7,
-                    0.22,
-                  ).map((d, i) => (
-                    <path key={i} d={d} />
-                  ))}
                 </g>
                 {Array.from({ length: cols - 2 }, (_, index) => {
                   const i = index + 1;
                   const p = edge + i * step;
                   const over = step * 0.045;
                   const vWidth =
-                    lineWidth *
-                    (2.2 + 1.6 * (0.5 + 0.5 * noise(i * 3.3 + 0.7)));
+                    lineWidth * (2.2 + 1.6 * (0.5 + 0.5 * noise(i * 3.3 + 0.7)));
                   const hWidth =
-                    lineWidth *
-                    (2.2 + 1.6 * (0.5 + 0.5 * noise(i * 4.7 + 2.1)));
+                    lineWidth * (2.2 + 1.6 * (0.5 + 0.5 * noise(i * 4.7 + 2.1)));
                   return (
                     <g key={i}>
                       <path
@@ -353,9 +349,7 @@ export function Board({
                       height={far - edge}
                       fill="none"
                       stroke={
-                        boardStyle === 'neon'
-                          ? 'var(--accent)'
-                          : 'var(--board-grid)'
+                        boardStyle === 'neon' ? 'var(--accent)' : 'var(--board-grid)'
                       }
                       strokeWidth={lineWidth * 1.7}
                     />
@@ -384,14 +378,10 @@ export function Board({
                     {boardStyle !== 'dotted' && (
                       <g
                         stroke={
-                          boardStyle === 'neon'
-                            ? 'var(--accent)'
-                            : 'var(--board-grid)'
+                          boardStyle === 'neon' ? 'var(--accent)' : 'var(--board-grid)'
                         }
                         strokeWidth={
-                          boardStyle === 'blueprint'
-                            ? lineWidth * 0.72
-                            : lineWidth
+                          boardStyle === 'blueprint' ? lineWidth * 0.72 : lineWidth
                         }
                         strokeLinecap="round"
                       >
@@ -400,7 +390,7 @@ export function Board({
                     )}
                     {boardStyle === 'blueprint' &&
                       Array.from({ length: cols }, (_, r) =>
-                        Array.from({ length: cols }, (_, c) => {
+                        Array.from({ length: cols }, (__, c) => {
                           const x = edge + c * step;
                           const y = edge + r * step;
                           const arm = step * 0.07;
@@ -411,18 +401,8 @@ export function Board({
                               strokeWidth={lineWidth * 0.55}
                               opacity={0.75}
                             >
-                              <line
-                                x1={x - arm}
-                                y1={y}
-                                x2={x + arm}
-                                y2={y}
-                              />
-                              <line
-                                x1={x}
-                                y1={y - arm}
-                                x2={x}
-                                y2={y + arm}
-                              />
+                              <line x1={x - arm} y1={y} x2={x + arm} y2={y} />
+                              <line x1={x} y1={y - arm} x2={x} y2={y + arm} />
                             </g>
                           );
                         }),
@@ -432,7 +412,7 @@ export function Board({
 
                 {boardStyle === 'dotted' &&
                   Array.from({ length: cols }, (_, r) =>
-                    Array.from({ length: cols }, (_, c) => (
+                    Array.from({ length: cols }, (__, c) => (
                       <circle
                         key={`${r}-${c}`}
                         cx={edge + c * step}
@@ -475,15 +455,10 @@ export function Board({
               const isWin = !rotationFx && (state.winLine?.includes(i) ?? false);
               const isLast = shownLast === i;
               const isGhost =
-                !rotationFx &&
-                landingRow === r &&
-                hover === c &&
-                value === 0;
+                !rotationFx && landingRow === r && hover === c && value === 0;
               const full = shownHeights[c] >= rows;
               const settleFall =
-                rotationFx?.phase === 'settle'
-                  ? (rotationFx.falls?.[i] ?? 0)
-                  : 0;
+                rotationFx?.phase === 'settle' ? (rotationFx.falls?.[i] ?? 0) : 0;
 
               return (
                 <button
@@ -520,7 +495,9 @@ export function Board({
                   {value !== 0 && (
                     <span
                       className={`stone p${value}${
-                        isLast && !suppressDrop && (!rotationFx || rotationFx.phase === 'drop')
+                        isLast &&
+                        !suppressDrop &&
+                        (!rotationFx || rotationFx.phase === 'drop')
                           ? ' dropping'
                           : ''
                       }${settleFall > 0 ? ' settling' : ''}`}
@@ -544,7 +521,9 @@ export function Board({
       </div>
 
       <div className="board-foot">
-        <span>{footer ?? `DROP · STACK · LINK${players > 2 ? ` · ${players}P` : ''}`}</span>
+        <span>
+          {footer ?? `DROP · STACK · LINK${players > 2 ? ` · ${players}P` : ''}`}
+        </span>
         <span className="board-diamond" />
       </div>
     </div>

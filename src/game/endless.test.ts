@@ -1,24 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createPositionState } from './puzzle';
-import {
-  isEndlessOver,
-  playEndless,
-  scrollBoard,
-} from './endless';
-import {
-  makeConfig,
-  type Cell,
-  type GameState,
-} from './rules';
+import { isEndlessOver, playEndless, scrollBoard } from './endless';
+import { makeConfig, type Cell, type GameState } from './rules';
 
-const CHESS_ROWS = [
-  '......',
-  '......',
-  '......',
-  '......',
-  'OOO...',
-  'XXX...',
-] as const;
+const CHESS_ROWS = ['......', '......', '......', '......', 'OOO...', 'XXX...'] as const;
 
 function emptyState(): GameState {
   return createPositionState({
