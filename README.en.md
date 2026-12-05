@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English**
 
-> A gravity-powered four-in-a-row game — **Drop. Stack. Link.**
+> Tetris-style drops, four-in-a-row depth — **Drop. Stack. Link.**
 
 Pick a column on a square Go-style board and your stone falls to the lowest free intersection. Line up the target number of stones horizontally, vertically or diagonally to win.
 
@@ -37,6 +37,7 @@ All packages bundle the full web build and work completely offline. Only online 
 - **Rotation mode**: the board turns 90° clockwise after every move, stones re-settle, and lines formed by the rotation count too
 - 12 puzzle positions with limited moves and optimal AI defence, plus a 6-lesson interactive tutorial
 - Full keyboard play (`1`–`0` drop, `Esc` undo, `R` restart)
+- **Tetris-style drop**: every stone falls in from above the board at constant speed and squashes on impact, with a tiny board shake and the drop sound timed to the actual landing; rotation-mode settling uses the same physics, one column after another
 - Undo, restart, hints, sound toggle, local scoreboard and saved progress
 
 ## Customisation

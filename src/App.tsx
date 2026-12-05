@@ -35,6 +35,12 @@ import {
   type DuoPlayer,
   type GameState,
 } from './game/rules';
+import {
+  MIN_DROP_PHASE_MS,
+  ROTATE_MS,
+  dropDurationMs,
+  settleTotalMs,
+} from './lib/motion';
 import { useAiEngine } from './hooks/useAiEngine';
 import { useAppearance } from './hooks/useAppearance';
 import { useEndlessBest, type EndlessSize } from './hooks/useEndlessBest';
@@ -82,6 +88,13 @@ function emptySeries(players: number): Series {
   return { wins: new Array<number>(players).fill(0), draws: 0 };
 }
 
+/** 某颗棋子从棋盘顶部落到目标格要经过的格数，和 Board 里的 --fall 一致。 */
+function fallCells(state: GameState, index: number | null | undefined): number {
+  if (index === null || index === undefined) return 1;
+  const row = Math.floor(index / state.config.cols);
+  return Math.max(1, state.config.rows - row);
+}
+
 export default function App() {
   const { t, tp, text } = useI18n();
   const [screen, setScreen] = useState<Screen>('menu');
@@ -116,6 +129,37 @@ export default function App() {
     id: number;
   } | null>(null);
   const [rotationFx, setRotationFx] = useState<RotationFx | null>(null);
+  const [impactSeq, setImpactSeq] = useState(0);
+  /** 已经播过旋转塌落的局面手数：这一手不再重播落子动画。 */
+  const [settledCount, setSettledCount] = useState(-1);
+  /** 结算面板排期用：读当前动画状态，但不因为阶段变化重排计时。 */
+  const rotationFxRef = useRef<RotationFx | null>(null);
+  rotationFxRef.current = rotationFx;
+
+  // 落地事件可能重叠（例如 AI 很快接上一手），所以每个落子各排各的，
+  // 不互相取消；卸载时统一清理。
+  const landingTimers = useRef<number[]>([]);
+
+  /** 棋子落地的瞬间：播放下沉动画与落子音效，调用方传入落地所需的时间。 */
+  const scheduleLanding = useCallback(
+    (delayMs: number, player: number | null) => {
+      const id = window.setTimeout(() => {
+        landingTimers.current = landingTimers.current.filter((t) => t !== id);
+        setImpactSeq((seq) => seq + 1);
+        if (player !== null && player >= 1 && player <= 6) playDrop(player, soundOn);
+      }, Math.max(0, delayMs));
+      landingTimers.current.push(id);
+    },
+    [soundOn],
+  );
+
+  useEffect(
+    () => () => {
+      landingTimers.current.forEach((t) => window.clearTimeout(t));
+      landingTimers.current = [];
+    },
+    [],
+  );
 
   const requestMove = useAiEngine();
   const {
@@ -201,6 +245,7 @@ export default function App() {
   }, [rotationNotice]);
 
   // 旋转动画：先让落子动画播完，再旋转，最后让棋子落到新底部。
+  // 三段时长都由 lib/motion 计算，和 CSS 用的是同一组数字。
   useEffect(() => {
     if (rotationFx === null) return;
     const next =
@@ -209,13 +254,23 @@ export default function App() {
         : rotationFx.phase === 'rotate'
           ? 'settle'
           : null;
+    const settleMs = Math.max(
+      300,
+      settleTotalMs(rotationFx.falls, rotationFx.final.config.cols),
+    );
+    const dropMs = Math.max(
+      MIN_DROP_PHASE_MS,
+      dropDurationMs(fallCells(rotationFx.dropped, rotationFx.dropped.last)),
+    );
     const delay =
       rotationFx.phase === 'drop'
-        ? 320
+        ? dropMs
         : rotationFx.phase === 'rotate'
-          ? 470
-          : 400;
+          ? ROTATE_MS
+          : settleMs;
     const timer = window.setTimeout(() => {
+      // 塌落结束：记住这一手已经播过下落，别再让最后的棋子重播一次。
+      if (next === null) setSettledCount(rotationFx.final.count);
       setRotationFx((fx) => {
         if (fx !== rotationFx) return fx;
         return next === null ? null : { ...fx, phase: next };
@@ -223,6 +278,20 @@ export default function App() {
     }, delay);
     return () => window.clearTimeout(timer);
   }, [rotationFx]);
+
+  // 旋转模式：等旋转 + 塌落都播完再响落地音效、震一下棋盘。
+  useEffect(() => {
+    if (rotationFx === null || rotationFx.phase !== 'rotate') return;
+    const settleMs = Math.max(
+      300,
+      settleTotalMs(rotationFx.falls, rotationFx.final.config.cols),
+    );
+    const player =
+      rotationFx.dropped.last === null
+        ? null
+        : rotationFx.dropped.board[rotationFx.dropped.last];
+    scheduleLanding(ROTATE_MS + settleMs, player);
+  }, [rotationFx, scheduleLanding]);
 
   /* ---------- 联机 ---------- */
   const screenRef = useRef(screen);
@@ -367,7 +436,18 @@ export default function App() {
       return;
     }
     // 旋转模式要等旋转 + 塌落动画播完，再让结算面板盖上来。
-    const delay = match.mode === 'rotation' ? 1250 : 900;
+    // 用 ref 读取动画状态：条数变化时不再重排，计时只从这里起算一次。
+    const fx = rotationFxRef.current;
+    const rotationWait = fx
+      ? Math.max(
+          MIN_DROP_PHASE_MS,
+          dropDurationMs(fallCells(fx.dropped, fx.dropped.last)),
+        ) +
+        ROTATE_MS +
+        Math.max(300, settleTotalMs(fx.falls, fx.final.config.cols)) +
+        120
+      : 900;
+    const delay = match.mode === 'rotation' ? rotationWait : 900;
     const timer = window.setTimeout(() => setResultVisible(true), delay);
     return () => window.clearTimeout(timer);
   }, [
@@ -379,19 +459,29 @@ export default function App() {
     match.mode,
   ]);
 
-  /* ---------- 落子音效 ---------- */
+  /* ---------- 落子音效：等棋子真正落到底再响 ---------- */
   useEffect(() => {
     // 无尽模式会满盘上移，count 不再单调递增；音效在落子分支里单独播放。
+    // 旋转模式由旋转/塌落排期负责，避免落子与塌落各响一次。
     if (screen !== 'game' || match.mode === 'endless') {
+      prevCountRef.current = state.count;
+      return;
+    }
+    if (match.mode === 'rotation' && rotationFx !== null) {
       prevCountRef.current = state.count;
       return;
     }
     if (state.count > prevCountRef.current && state.last !== null) {
       const player = state.board[state.last];
-      if (player >= 1 && player <= 6) playDrop(player, soundOn);
+      if (player >= 1 && player <= 6) {
+        scheduleLanding(
+          dropDurationMs(fallCells(state, state.last)),
+          player,
+        );
+      }
     }
     prevCountRef.current = state.count;
-  }, [screen, state, soundOn, match.mode]);
+  }, [screen, state, soundOn, match.mode, rotationFx, scheduleLanding]);
 
   /* ---------- 常规 AI 行动 ---------- */
   useEffect(() => {
@@ -444,7 +534,10 @@ export default function App() {
             const applied = playEndless(state, result.col, human);
             if (applied.state === state) return;
             dispatch({ type: 'advance', state: applied.state });
-            playDrop(aiPlayer, soundOn);
+            scheduleLanding(
+              dropDurationMs(fallCells(applied.state, applied.state.last)),
+              aiPlayer,
+            );
             if (applied.scrolled) {
               setEndlessScrolls((count) => count + 1);
               showEndlessNotice('game.endlessNotice.scrolled');
@@ -478,6 +571,7 @@ export default function App() {
     showRotationNotice,
     soundOn,
     rotationFx,
+    scheduleLanding,
   ]);
 
   /* ---------- 谜题 AI 防守 ---------- */
@@ -633,7 +727,10 @@ export default function App() {
         const applied = playEndless(state, col, human);
         if (applied.state === state) return;
         dispatch({ type: 'advance', state: applied.state });
-        playDrop(state.turn, soundOn);
+        scheduleLanding(
+          dropDurationMs(fallCells(applied.state, applied.state.last)),
+          state.turn,
+        );
         setEndlessMoves((count) => count + 1);
         if (applied.scrolled) setEndlessScrolls((count) => count + 1);
         if (applied.ignoredWin && applied.scrolled) {
@@ -1325,6 +1422,8 @@ export default function App() {
                         : undefined
             }
             boardStyle={board.style}
+            impactSeq={impactSeq}
+            suppressDrop={settledCount === state.count && state.count > 0}
             rotationFx={
               rotationFx === null
                 ? null
